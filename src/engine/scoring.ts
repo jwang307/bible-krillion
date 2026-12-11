@@ -1,0 +1,420 @@
+import type {
+  BearingBracket,
+  GamePrompt,
+  PromptAnswer,
+  RarityTier,
+  RoundSubmission,
+  ScoredTier,
+  Team,
+  TeamStanding,
+  TierMeta,
+} from "../types/game";
+
+export const METERS_PER_POINT = 10;
+
+export const TEAM_PALETTE: readonly string[] = [
+  "#4de3ff",
+  "#ff5d8f",
+  "#ffd166",
+  "#a78bfa",
+  "#5eead4",
+  "#ff9f43",
+  "#60a5fa",
+  "#f472b6",
+];
+
+export const TIER_ORDER: readonly RarityTier[] = [
+  "krillion",
+  "deep_cut",
+  "rare",
+  "schooler",
+  "too_clever",
+  "plankton",
+  "miss",
+];
+
+export const SCORED_TIERS: readonly ScoredTier[] = [
+  "plankton",
+  "too_clever",
+  "schooler",
+  "rare",
+  "deep_cut",
+  "krillion",
+];
+
+export const TIER_META: Readonly<Record<RarityTier, TierMeta>> = {
+  miss: {
+    id: "miss",
+    label: "NOTHING LANDED",
+    shortLabel: "Miss",
+    points: 0,
+    depthMeters: 0,
+    color: "#52698f",
+    glowColor: "rgba(82, 105, 143, 0.35)",
+    flavor: "Never made it onto the reef.",
+    emoji: "⬜",
+  },
+  plankton: {
+    id: "plankton",
+    label: "PLANKTON",
+    shortLabel: "Plankton",
+    points: 10,
+    depthMeters: 100,
+    color: "#9cb4d8",
+    glowColor: "rgba(156, 180, 216, 0.45)",
+    flavor: "The answer everyone blurts out.",
+    emoji: "⚪",
+  },
+  too_clever: {
+    id: "too_clever",
+    label: "TOO CLEVER",
+    shortLabel: "Too Clever",
+    points: 15,
+    depthMeters: 150,
+    color: "#ff9f43",
+    glowColor: "rgba(255, 159, 67, 0.45)",
+    flavor: "Everyone else tried to be sneaky too.",
+    emoji: "🟠",
+  },
+  schooler: {
+    id: "schooler",
+    label: "SCHOOLER",
+    shortLabel: "Schooler",
+    points: 30,
+    depthMeters: 300,
+    color: "#4de3ff",
+    glowColor: "rgba(77, 227, 255, 0.5)",
+    flavor: "Solid answer. Swimming with the school.",
+    emoji: "🔵",
+  },
+  rare: {
+    id: "rare",
+    label: "RARE",
+    shortLabel: "Rare",
+    points: 60,
+    depthMeters: 600,
+    color: "#ff5d8f",
+    glowColor: "rgba(255, 93, 143, 0.55)",
+    flavor: "Genuinely uncommon. Nice pull.",
+    emoji: "🔴",
+  },
+  deep_cut: {
+    id: "deep_cut",
+    label: "DEEP CUT",
+    shortLabel: "Deep Cut",
+    points: 85,
+    depthMeters: 850,
+    color: "#a78bfa",
+    glowColor: "rgba(167, 139, 250, 0.6)",
+    flavor: "Seriously deep Bible cut.",
+    emoji: "🟣",
+  },
+  krillion: {
+    id: "krillion",
+    label: "ONE IN A KRILLION",
+    shortLabel: "Krillion",
+    points: 100,
+    depthMeters: 1000,
+    color: "#ffd166",
+    glowColor: "rgba(255, 209, 102, 0.65)",
+    flavor: "Trench dweller. Absurd pull.",
+    emoji: "🟡",
+  },
+};
+
+export const BEARING_BRACKETS: readonly BearingBracket[] = [
+  {
+    id: "plankton",
+    rangeLabel: "0-150",
+    min: 0,
+    max: 150,
+    description: "Plankton. Plenty of ocean left down there.",
+  },
+  {
+    id: "schooler",
+    rangeLabel: "151-250",
+    min: 151,
+    max: 250,
+    description: "Schooler. Swimming with the school.",
+  },
+  {
+    id: "rare",
+    rangeLabel: "251-350",
+    min: 251,
+    max: 350,
+    description: "Rare. Below the thermocline. Nice.",
+  },
+  {
+    id: "deep_cut",
+    rangeLabel: "351-449",
+    min: 351,
+    max: 449,
+    description: "Deep cut. Seriously deep dive.",
+  },
+  {
+    id: "krillion",
+    rangeLabel: "450+",
+    min: 450,
+    max: Number.POSITIVE_INFINITY,
+    description: "One in a krillion. Trench dweller. Absurd.",
+  },
+];
+
+export function getBearingBracket(totalPoints: number): BearingBracket {
+  for (const bracket of BEARING_BRACKETS) {
+    if (totalPoints >= bracket.min && totalPoints <= bracket.max) {
+      return bracket;
+    }
+  }
+  return BEARING_BRACKETS[0]!;
+}
+
+export function pointsToDepth(points: number): number {
+  return Math.max(0, points) * METERS_PER_POINT;
+}
+
+export function formatDepth(meters: number): string {
+  return `${meters.toLocaleString("en-US")}m`;
+}
+
+export function normalizeAnswer(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\b(the|a|an|book of|gospel of|king|queen|prophet|prophetess|saint|st|city of)\b/g, " ")
+    .replace(/\b(1st|first)\b/g, "1")
+    .replace(/\b(2nd|second)\b/g, "2")
+    .replace(/\b(3rd|third)\b/g, "3")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+
+  const prev = new Array<number>(b.length + 1);
+  const curr = new Array<number>(b.length + 1);
+
+  for (let j = 0; j <= b.length; j += 1) {
+    prev[j] = j;
+  }
+
+  for (let i = 1; i <= a.length; i += 1) {
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(
+        (prev[j] ?? 0) + 1,
+        (curr[j - 1] ?? 0) + 1,
+        (prev[j - 1] ?? 0) + cost
+      );
+    }
+    for (let j = 0; j <= b.length; j += 1) {
+      prev[j] = curr[j] ?? 0;
+    }
+  }
+
+  return prev[b.length] ?? 0;
+}
+
+function getCandidateStrings(answer: PromptAnswer): string[] {
+  const list = [answer.canonical, ...(answer.aliases ?? [])];
+  // Also allow matching without parenthetical clarifiers, e.g. "Mary (mother of Jesus)" -> "Mary"
+  const stripped = answer.canonical.replace(/\([^)]*\)/g, "").trim();
+  if (stripped && stripped !== answer.canonical) {
+    list.push(stripped);
+  }
+  return list;
+}
+
+export function evaluateSubmission(params: {
+  prompt: GamePrompt;
+  rawInput: string;
+  teamId: string;
+  allowCorrections: boolean;
+}): RoundSubmission {
+  const { prompt, rawInput, teamId, allowCorrections } = params;
+  const trimmed = rawInput.trim();
+  const normalized = normalizeAnswer(trimmed);
+
+  if (!normalized) {
+    return {
+      teamId,
+      promptId: prompt.id,
+      rawInput: trimmed,
+      matchedAnswer: null,
+      wasCorrected: false,
+      wasHostOverride: false,
+      tier: "miss",
+      points: 0,
+      depthMeters: 0,
+    };
+  }
+
+  // Pass 1: Exact normalized match against canonical or aliases
+  for (const answer of prompt.answers) {
+    const candidates = getCandidateStrings(answer);
+    for (const candidate of candidates) {
+      if (normalizeAnswer(candidate) === normalized) {
+        const meta = TIER_META[answer.tier];
+        return {
+          teamId,
+          promptId: prompt.id,
+          rawInput: trimmed,
+          matchedAnswer: answer.canonical,
+          wasCorrected: false,
+          wasHostOverride: false,
+          tier: answer.tier,
+          points: meta.points,
+          depthMeters: meta.depthMeters,
+          note: answer.note,
+        };
+      }
+    }
+  }
+
+  // Pass 2: Fuzzy typo forgiveness when Answer Corrections is enabled
+  if (allowCorrections && normalized.length >= 4) {
+    const maxDist = normalized.length >= 8 ? 2 : 1;
+    let bestAnswer: PromptAnswer | null = null;
+    let bestDist = maxDist + 1;
+
+    for (const answer of prompt.answers) {
+      for (const candidate of getCandidateStrings(answer)) {
+        const normCand = normalizeAnswer(candidate);
+        if (!normCand || Math.abs(normCand.length - normalized.length) > maxDist) {
+          continue;
+        }
+        const dist = levenshtein(normalized, normCand);
+        if (dist <= maxDist && dist < bestDist) {
+          bestDist = dist;
+          bestAnswer = answer;
+        }
+      }
+    }
+
+    if (bestAnswer) {
+      const meta = TIER_META[bestAnswer.tier];
+      return {
+        teamId,
+        promptId: prompt.id,
+        rawInput: trimmed,
+        matchedAnswer: bestAnswer.canonical,
+        wasCorrected: true,
+        wasHostOverride: false,
+        tier: bestAnswer.tier,
+        points: meta.points,
+        depthMeters: meta.depthMeters,
+        note: bestAnswer.note,
+      };
+    }
+  }
+
+  return {
+    teamId,
+    promptId: prompt.id,
+    rawInput: trimmed,
+    matchedAnswer: null,
+    wasCorrected: false,
+    wasHostOverride: false,
+    tier: "miss",
+    points: 0,
+    depthMeters: 0,
+  };
+}
+
+export function applyHostOverride(params: {
+  submission: RoundSubmission;
+  tier: RarityTier;
+}): RoundSubmission {
+  const { submission, tier } = params;
+  const meta = TIER_META[tier];
+  const display =
+    tier === "miss"
+      ? null
+      : submission.matchedAnswer ?? (submission.rawInput || "Host Awarded");
+
+  return {
+    ...submission,
+    matchedAnswer: display,
+    wasHostOverride: true,
+    tier,
+    points: meta.points,
+    depthMeters: meta.depthMeters,
+    note:
+      tier === "miss"
+        ? undefined
+        : submission.note ?? "Approved by retreat host.",
+  };
+}
+
+export function submissionKey(promptId: string, teamId: string): string {
+  return `${promptId}::${teamId}`;
+}
+
+export function computeTeamStandings(params: {
+  teams: readonly Team[];
+  prompts: readonly GamePrompt[];
+  submissions: Readonly<Record<string, RoundSubmission>>;
+}): TeamStanding[] {
+  const { teams, prompts, submissions } = params;
+
+  const raw = teams.map((team) => {
+    const teamSubs = prompts.map(
+      (prompt) => submissions[submissionKey(prompt.id, team.id)] ?? null
+    );
+    const roundPoints = teamSubs.reduce(
+      (sum, sub) => sum + (sub ? sub.points : 0),
+      0
+    );
+    const totalPoints = Math.max(0, roundPoints + team.bonusPoints);
+    return {
+      team,
+      totalPoints,
+      depthMeters: pointsToDepth(totalPoints),
+      submissions: teamSubs,
+    };
+  });
+
+  raw.sort((a, b) => b.totalPoints - a.totalPoints || a.team.name.localeCompare(b.team.name));
+
+  let currentRank = 1;
+  return raw.map((entry, idx) => {
+    if (idx > 0 && entry.totalPoints < raw[idx - 1]!.totalPoints) {
+      currentRank = idx + 1;
+    }
+    return {
+      ...entry,
+      rank: currentRank,
+    };
+  });
+}
+
+export function formatShareText(params: {
+  standings: readonly TeamStanding[];
+  prompts: readonly GamePrompt[];
+}): string {
+  const { standings, prompts } = params;
+  const lines: string[] = [
+    `KRILLION — BIBLE EDITION (${prompts.length} Prompts)`,
+    "--------------------------------",
+  ];
+
+  for (const standing of standings) {
+    const emojiRow = standing.submissions
+      .map((sub) => TIER_META[sub ? sub.tier : "miss"].emoji)
+      .join("");
+    const bearing = getBearingBracket(standing.totalPoints);
+    lines.push(
+      `#${standing.rank} ${standing.team.name}: ${standing.totalPoints} pts (-${formatDepth(
+        standing.depthMeters
+      )}) [${TIER_META[bearing.id].shortLabel}]`
+    );
+    lines.push(`   ${emojiRow}`);
+  }
+
+  return lines.join("\n");
+}
