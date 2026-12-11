@@ -153,28 +153,6 @@ export function TierSprite({
         </svg>
       );
 
-    case "too_clever":
-      return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 16 16"
-          shapeRendering="crispEdges"
-          style={{ filter: "drop-shadow(0 0 10px rgba(255, 159, 67, 0.65))" }}
-          aria-hidden="true"
-        >
-          {/* Glowing orange jellyfish / puffer */}
-          <rect x="5" y="3" width="6" height="2" fill="#ff9f43" />
-          <rect x="4" y="5" width="8" height="4" fill="#ffbe76" />
-          <rect x="5" y="5" width="6" height="2" fill="#ff9f43" />
-          <rect x="6" y="6" width="1" height="1" fill="#050a14" />
-          <rect x="9" y="6" width="1" height="1" fill="#050a14" />
-          <rect x="5" y="9" width="1" height="4" fill="#ff9f43" />
-          <rect x="8" y="9" width="1" height="5" fill="#ffbe76" />
-          <rect x="10" y="9" width="1" height="4" fill="#ff9f43" />
-        </svg>
-      );
-
     case "schooler":
       return (
         <svg

@@ -28,14 +28,12 @@ export const TIER_ORDER: readonly RarityTier[] = [
   "deep_cut",
   "rare",
   "schooler",
-  "too_clever",
   "plankton",
   "miss",
 ];
 
 export const SCORED_TIERS: readonly ScoredTier[] = [
   "plankton",
-  "too_clever",
   "schooler",
   "rare",
   "deep_cut",
@@ -64,17 +62,6 @@ export const TIER_META: Readonly<Record<RarityTier, TierMeta>> = {
     glowColor: "rgba(156, 180, 216, 0.45)",
     flavor: "The answer everyone blurts out.",
     emoji: "⚪",
-  },
-  too_clever: {
-    id: "too_clever",
-    label: "TOO CLEVER",
-    shortLabel: "Too Clever",
-    points: 15,
-    depthMeters: 150,
-    color: "#ff9f43",
-    glowColor: "rgba(255, 159, 67, 0.45)",
-    flavor: "Everyone else tried to be sneaky too.",
-    emoji: "🟠",
   },
   schooler: {
     id: "schooler",

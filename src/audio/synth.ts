@@ -85,10 +85,6 @@ class RetroSynth {
         this.playTone(330, 0.14, "triangle", 0.05, 0);
         this.playTone(392, 0.18, "triangle", 0.05, 0.1);
         break;
-      case "too_clever":
-        this.playTone(392, 0.12, "square", 0.04, 0);
-        this.playTone(349, 0.2, "square", 0.04, 0.1);
-        break;
       case "schooler":
         this.playTone(392, 0.12, "triangle", 0.06, 0);
         this.playTone(494, 0.12, "triangle", 0.06, 0.09);

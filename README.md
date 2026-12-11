@@ -7,7 +7,6 @@ A local web replica of the [krillion.io](https://krillion.io) game interface bui
 - **7 Prompts per Dive**: Teams compete to name the *rarest* valid Bible answer to each open-ended prompt.
 - **Rarer Answers Sink Deeper**: Every point sinks your team **10 meters** deeper into the ocean (`700 pts = 7,000m`).
   - **Plankton** (`+10 pts` / `100m`): The obvious answer everyone blurts out.
-  - **Too Clever** (`+15 pts` / `150m`): The answer everyone *thinks* is clever.
   - **Schooler** (`+30 pts` / `300m`): Solid, familiar answer.
   - **Rare** (`+60 pts` / `600m`): Genuinely uncommon pull.
   - **Deep Cut** (`+85 pts` / `850m`): Serious Bible knowledge.

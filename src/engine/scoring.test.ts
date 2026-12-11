@@ -51,7 +51,7 @@ describe("scoring engine", () => {
       allowCorrections: true,
     });
     expect(corrected.matchedAnswer).toBe("Nebuchadnezzar");
-    expect(corrected.tier).toBe("too_clever");
+    expect(corrected.tier).toBe("schooler");
     expect(corrected.wasCorrected).toBe(true);
 
     const strict = evaluateSubmission({

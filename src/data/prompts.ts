@@ -18,11 +18,8 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Leviticus", aliases: ["lev"], tier: "plankton", note: "Laws of worship and holiness." },
       { canonical: "Numbers", aliases: ["num"], tier: "plankton", note: "Israel's 40-year wilderness journey." },
       { canonical: "Deuteronomy", aliases: ["deut"], tier: "plankton", note: "Moses's farewell speeches before Canaan." },
-      // Too Clever (15)
-      { canonical: "Obadiah", aliases: ["obad"], tier: "too_clever", note: "Shortest Old Testament book — everyone picks it trying to be clever!" },
-      { canonical: "Malachi", aliases: ["mal"], tier: "too_clever", note: "Final book of the Old Testament — a classic 'clever' pick." },
-      { canonical: "Habakkuk", aliases: ["hab", "habakuk"], tier: "too_clever", note: "Fun to spell, surprisingly popular trivia pick." },
       // Schooler (30)
+      { canonical: "Malachi", aliases: ["mal"], tier: "schooler", note: "Final book of the Old Testament." },
       { canonical: "Joshua", aliases: ["josh"], tier: "schooler", note: "Entering and dividing the Promised Land." },
       { canonical: "Judges", aliases: ["judg"], tier: "schooler", note: "Cycles of deliverance through leaders like Deborah and Gideon." },
       { canonical: "Ruth", tier: "schooler", note: "Loyal love and redemption in Bethlehem." },
@@ -47,7 +44,9 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Amos", tier: "rare", note: "Shepherd-prophet calling for justice to roll like a river." },
       { canonical: "Micah", aliases: ["mic"], tier: "rare", note: "'Act justly, love mercy, walk humbly with your God.'" },
       { canonical: "Zechariah", aliases: ["zech"], tier: "rare", note: "Night visions and the humble king riding a donkey." },
+      { canonical: "Obadiah", aliases: ["obad"], tier: "rare", note: "Shortest book of the Old Testament — just 21 verses." },
       // Deep Cut (85)
+      { canonical: "Habakkuk", aliases: ["hab", "habakuk"], tier: "deep_cut", note: "Dialogue with God on justice, ending in joyful trust." },
       { canonical: "1 Chronicles", aliases: ["first chronicles", "1st chronicles", "i chronicles", "chronicles"], tier: "deep_cut", note: "Genealogies and David's preparations for the temple." },
       { canonical: "Lamentations", aliases: ["lam"], tier: "deep_cut", note: "Five acrostic poems mourning Jerusalem's fall." },
       { canonical: "Nahum", aliases: ["nah"], tier: "deep_cut", note: "Oracle announcing the fall of Nineveh." },
@@ -66,9 +65,8 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Peter", aliases: ["simon peter", "simon", "cephas"], tier: "plankton", note: "Fisherman from Bethsaida; first among the apostles." },
       { canonical: "John", aliases: ["john son of zebedee"], tier: "plankton", note: "The disciple whom Jesus loved." },
       { canonical: "Judas Iscariot", aliases: ["judas"], tier: "plankton", note: "Betrayed Jesus for thirty pieces of silver." },
-      // Too Clever (15)
-      { canonical: "Thomas", aliases: ["doubting thomas", "didymus"], tier: "too_clever", note: "Known as Didymus ('Twin') — confessed 'My Lord and my God!'" },
       // Schooler (30)
+      { canonical: "Thomas", aliases: ["doubting thomas", "didymus"], tier: "schooler", note: "Known as Didymus ('Twin') — confessed 'My Lord and my God!'" },
       { canonical: "Matthew", aliases: ["levi"], tier: "schooler", note: "Tax collector from Capernaum called from his booth." },
       { canonical: "Andrew", tier: "schooler", note: "Peter's brother who first introduced him to Jesus." },
       { canonical: "James (son of Zebedee)", aliases: ["james", "james the greater"], tier: "schooler", note: "Brother of John; one of Jesus's inner three." },
@@ -93,10 +91,9 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Eve", tier: "plankton", note: "The first woman (Genesis 2–3)." },
       { canonical: "Esther", aliases: ["hadassah"], tier: "plankton", note: "Queen of Persia who saved her people." },
       { canonical: "Ruth", tier: "plankton", note: "Moabite ancestor of David and Jesus." },
-      // Too Clever (15)
-      { canonical: "Jezebel", tier: "too_clever", note: "Notorious queen of Israel married to King Ahab." },
-      { canonical: "Delilah", tier: "too_clever", note: "Uncovered the secret of Samson's strength." },
       // Schooler (30)
+      { canonical: "Jezebel", tier: "schooler", note: "Notorious queen of Israel married to King Ahab." },
+      { canonical: "Delilah", tier: "schooler", note: "Uncovered the secret of Samson's strength." },
       { canonical: "Sarah", aliases: ["sarai"], tier: "schooler", note: "Wife of Abraham and mother of Isaac." },
       { canonical: "Mary Magdalene", aliases: ["magdalene"], tier: "schooler", note: "First eyewitness of the risen Jesus (John 20)." },
       { canonical: "Martha", tier: "schooler", note: "Sister of Mary and Lazarus in Bethany." },
@@ -164,8 +161,6 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Water into wine", aliases: ["turning water into wine", "wedding at cana", "cana", "wine"], tier: "plankton", note: "Jesus's first sign at the wedding in Cana (John 2)." },
       { canonical: "Walking on water", aliases: ["walked on water", "walk on water"], tier: "plankton", note: "Walked across the Sea of Galilee in a storm (Matt 14)." },
       { canonical: "Feeding the 5,000", aliases: ["feeding the five thousand", "loaves and fishes", "5000", "five thousand", "feeding 5000"], tier: "plankton", note: "Five loaves and two fish fed a massive crowd (all 4 Gospels)." },
-      // Too Clever (15)
-      { canonical: "Cursing the fig tree", aliases: ["fig tree", "withered fig tree", "withering the fig tree"], tier: "too_clever", note: "The one destructive miracle — a classic 'clever' trivia pull!" },
       // Schooler (30)
       { canonical: "Raising Lazarus", aliases: ["lazarus", "lazarus from the dead", "resurrecting lazarus"], tier: "schooler", note: "Called Lazarus out of the tomb after four days (John 11)." },
       { canonical: "Calming the storm", aliases: ["stilling the storm", "calmed the sea", "calms the storm", "storm"], tier: "schooler", note: "'Quiet! Be still!' on the Sea of Galilee (Mark 4)." },
@@ -177,6 +172,7 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Casting out Legion", aliases: ["legion", "demons into pigs", "gadarene demoniac", "pigs"], tier: "rare", note: "Freed the man in the Gerasenes; demons entered the pigs (Mark 5)." },
       { canonical: "Healing ten lepers", aliases: ["ten lepers", "10 lepers", "lepers", "healing a leper"], tier: "rare", note: "Ten were cleansed; one Samaritan returned to thank Him (Luke 17)." },
       { canonical: "Miraculous catch of fish", aliases: ["catch of fish", "153 fish", "nets full of fish", "fish"], tier: "rare", note: "Overflowing nets in Luke 5 and 153 large fish in John 21." },
+      { canonical: "Cursing the fig tree", aliases: ["fig tree", "withered fig tree", "withering the fig tree"], tier: "rare", note: "Withered the fruitless fig tree on the road to Jerusalem (Mark 11)." },
       // Deep Cut (85)
       { canonical: "Feeding the 4,000", aliases: ["feeding the four thousand", "4000", "four thousand", "feeding 4000"], tier: "deep_cut", note: "Seven loaves and a few small fish with seven baskets left over (Mark 8)." },
       { canonical: "Coin in the fish's mouth", aliases: ["coin in fish", "temple tax fish", "fish coin", "shekel in fish"], tier: "deep_cut", note: "Four-drachma coin found in the first fish Peter caught (Matt 17:27)." },
@@ -205,10 +201,8 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Elijah", tier: "plankton", note: "Called down fire on Mount Carmel and ascended in a whirlwind." },
       { canonical: "Jonah", tier: "plankton", note: "Preached repentance to Nineveh." },
       { canonical: "Daniel", tier: "plankton", note: "Interpreted dreams in Babylon and received end-times visions." },
-      // Too Clever (15)
-      { canonical: "John the Baptist", aliases: ["john"], tier: "too_clever", note: "Prepared the way for Jesus — a favorite 'wait, he counts!' pick." },
-      { canonical: "Balaam", tier: "too_clever", note: "Prophet whose donkey spoke to him (Numbers 22)." },
       // Schooler (30)
+      { canonical: "John the Baptist", aliases: ["john"], tier: "schooler", note: "Prepared the way for Jesus in the wilderness." },
       { canonical: "Jeremiah", tier: "schooler", note: "Prophesied through Jerusalem's final years." },
       { canonical: "Ezekiel", tier: "schooler", note: "Priest-prophet among the exiles in Babylon." },
       { canonical: "Samuel", tier: "schooler", note: "Last judge and prophet who anointed Saul and David." },
@@ -224,6 +218,7 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Deborah", tier: "rare", note: "Prophetess who led Israel from under the Palm of Deborah (Judges 4)." },
       { canonical: "Miriam", tier: "rare", note: "First woman explicitly called a prophetess (Exodus 15:20)." },
       { canonical: "Obadiah", tier: "rare", note: "Prophesied judgment against Edom." },
+      { canonical: "Balaam", tier: "rare", note: "Prophet whose donkey spoke to him (Numbers 22)." },
       // Deep Cut (85)
       { canonical: "Habakkuk", aliases: ["habakuk"], tier: "deep_cut", note: "Dialogued directly with God about justice and faith." },
       { canonical: "Nahum", tier: "deep_cut", note: "Pronounced Nineveh's downfall." },
@@ -261,11 +256,10 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Garden of Eden", aliases: ["eden"], tier: "plankton", note: "Paradise where Adam and Eve walked with God." },
       { canonical: "Israel", tier: "plankton", note: "The Promised Land and northern kingdom." },
       { canonical: "Babylon", tier: "plankton", note: "Empire of Nebuchadnezzar and the Jewish exile." },
-      // Too Clever (15)
-      { canonical: "Sodom", aliases: ["sodom and gomorrah"], tier: "too_clever", note: "Always gets a laugh in youth group." },
-      { canonical: "Gomorrah", tier: "too_clever", note: "Sister city of Sodom in Genesis 19." },
-      { canonical: "Nineveh", tier: "too_clever", note: "Great Assyrian city Jonah tried to flee from." },
       // Schooler (30)
+      { canonical: "Sodom", aliases: ["sodom and gomorrah"], tier: "schooler", note: "Ancient city of the plain in Genesis 19." },
+      { canonical: "Gomorrah", tier: "schooler", note: "Sister city of Sodom in Genesis 19." },
+      { canonical: "Nineveh", tier: "schooler", note: "Great Assyrian city Jonah tried to flee from." },
       { canonical: "Jericho", tier: "schooler", note: "City whose walls fell after seven days of marching." },
       { canonical: "Galilee", aliases: ["sea of galilee"], tier: "schooler", note: "Region of much of Jesus's ministry." },
       { canonical: "Rome", tier: "schooler", note: "Capital where Paul wrote letters and awaited trial." },
@@ -345,10 +339,9 @@ export const BIBLE_PROMPTS: readonly GamePrompt[] = [
       { canonical: "Saul", tier: "plankton", note: "First king of united Israel." },
       { canonical: "Herod", aliases: ["herod the great", "herod antipas"], tier: "plankton", note: "Ruled Judea at Jesus's birth (and Antipas during His ministry)." },
       { canonical: "Pharaoh", aliases: ["pharoah"], tier: "plankton", note: "Royal title of the kings of Egypt." },
-      // Too Clever (15)
-      { canonical: "Nebuchadnezzar", aliases: ["nebuchadnezzar ii", "nebuchadnezar"], tier: "too_clever", note: "King of Babylon — everyone loves trying to spell it!" },
-      { canonical: "Jesus", aliases: ["jesus christ", "christ"], tier: "too_clever", note: "King of Kings! Clever Sunday School answer." },
+      { canonical: "Jesus", aliases: ["jesus christ", "christ"], tier: "plankton", note: "King of Kings and Lord of Lords (Rev 19:16)." },
       // Schooler (30)
+      { canonical: "Nebuchadnezzar", aliases: ["nebuchadnezzar ii", "nebuchadnezar"], tier: "schooler", note: "Babylonian king of Daniel's fiery furnace and dream visions." },
       { canonical: "Ahab", tier: "schooler", note: "Wicked king of Israel married to Jezebel." },
       { canonical: "Josiah", tier: "schooler", note: "Became king of Judah at age eight and rediscovered the Law." },
       { canonical: "Hezekiah", tier: "schooler", note: "Faithful king of Judah who prayed when Assyria besieged Jerusalem." },

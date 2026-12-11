@@ -1,7 +1,6 @@
 export type RarityTier =
   | "miss"
   | "plankton"
-  | "too_clever"
   | "schooler"
   | "rare"
   | "deep_cut"
