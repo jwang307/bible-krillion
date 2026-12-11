@@ -6,6 +6,7 @@ import {
   evaluateSubmission,
   formatShareText,
   getBearingBracket,
+  getRejectionFeedback,
   normalizeAnswer,
   submissionKey,
 } from "./scoring";
@@ -42,11 +43,11 @@ describe("scoring engine", () => {
     expect(krillion.depthMeters).toBe(1000);
   });
 
-  it("forgives small spelling typos when answer corrections are enabled", () => {
+  it("forgives phonetic and multi-character Bible spelling typos when answer corrections are enabled", () => {
     const kingPrompt = BIBLE_PROMPTS[6]!;
     const corrected = evaluateSubmission({
       prompt: kingPrompt,
-      rawInput: "Nebucadnezar",
+      rawInput: "Nebukadnezar",
       teamId: "t1",
       allowCorrections: true,
     });
@@ -54,14 +55,43 @@ describe("scoring engine", () => {
     expect(corrected.tier).toBe("schooler");
     expect(corrected.wasCorrected).toBe(true);
 
+    const otPrompt = BIBLE_PROMPTS[0]!;
+    const zeph = evaluateSubmission({
+      prompt: otPrompt,
+      rawInput: "Zefaniah",
+      teamId: "t1",
+      allowCorrections: true,
+    });
+    expect(zeph.matchedAnswer).toBe("Zephaniah");
+    expect(zeph.tier).toBe("krillion");
+    expect(zeph.wasCorrected).toBe(true);
+
+    const melch = evaluateSubmission({
+      prompt: kingPrompt,
+      rawInput: "Melkizedek",
+      teamId: "t1",
+      allowCorrections: true,
+    });
+    expect(melch.matchedAnswer).toBe("Melchizedek");
+    expect(melch.wasCorrected).toBe(true);
+
     const strict = evaluateSubmission({
       prompt: kingPrompt,
-      rawInput: "Nebucadnezar",
+      rawInput: "Nebukadnezar",
       teamId: "t1",
       allowCorrections: false,
     });
     expect(strict.tier).toBe("miss");
     expect(strict.points).toBe(0);
+  });
+
+  it("explains when a New Testament book like Philemon is entered on the Old Testament prompt", () => {
+    const otPrompt = BIBLE_PROMPTS[0]!;
+    const feedback = getRejectionFeedback({
+      prompt: otPrompt,
+      rawInput: "Philemon",
+    });
+    expect(feedback.message).toContain("New Testament");
   });
 
   it("supports host judge tier overrides", () => {

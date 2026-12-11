@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { synth } from "./audio/synth";
-import { ActiveRound } from "./components/ActiveRound";
+import { ActiveRound, type RejectionState } from "./components/ActiveRound";
 import { LandingScreen } from "./components/LandingScreen";
 import { OceanWorld } from "./components/OceanWorld";
 import { RevealView } from "./components/RevealView";
 import { SettingsModal } from "./components/SettingsModal";
+import { SinkingView } from "./components/SinkingView";
 import { SummaryScreen } from "./components/SummaryScreen";
 import { TopHud } from "./components/TopHud";
 import { BIBLE_PROMPTS } from "./data/prompts";
@@ -12,6 +13,9 @@ import {
   applyHostOverride,
   computeTeamStandings,
   evaluateSubmission,
+  getRejectionFeedback,
+  METERS_PER_POINT,
+  pointsToDepth,
   submissionKey,
   TEAM_PALETTE,
 } from "./engine/scoring";
@@ -43,6 +47,8 @@ export function App() {
   const [secondsLeft, setSecondsLeft] = useState<number>(INITIAL_SETTINGS.timerSeconds);
   const [timerPaused, setTimerPaused] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
+  const [rejection, setRejection] = useState<RejectionState | null>(null);
+  const [sinkingLivePoints, setSinkingLivePoints] = useState<number>(0);
 
   const prompts = BIBLE_PROMPTS;
 
@@ -58,6 +64,7 @@ export function App() {
   const currentPromptIndex =
     phase.kind === "descending" ||
     phase.kind === "answering" ||
+    phase.kind === "sinking" ||
     phase.kind === "reveal" ||
     phase.kind === "round_recap"
       ? phase.promptIndex
@@ -99,31 +106,121 @@ export function App() {
 
   // Submit answer handler
   const handleSubmitAnswer = useCallback(
-    (rawInput: string) => {
+    (rawInput: string, options?: { force?: boolean }) => {
       if (phase.kind !== "answering") return;
       const prompt = prompts[phase.promptIndex];
       if (!prompt) return;
 
+      const trimmed = rawInput.trim();
+      const force = options?.force ?? false;
+
+      // Empty submit (PASS or timer expired) -> immediate NOTHING LANDED reveal
+      if (!trimmed) {
+        const missSub = evaluateSubmission({
+          prompt,
+          rawInput: "",
+          teamId: phase.activeTeamId,
+          allowCorrections: settings.answerCorrections,
+        });
+        setRejection(null);
+        setSubmissions((prev) => ({
+          ...prev,
+          [submissionKey(prompt.id, phase.activeTeamId)]: missSub,
+        }));
+        synth.playTierReveal("miss");
+        setPhase({
+          kind: "reveal",
+          promptIndex: phase.promptIndex,
+          revealedTeamId: phase.activeTeamId,
+        });
+        return;
+      }
+
       const evaluated = evaluateSubmission({
         prompt,
-        rawInput,
+        rawInput: trimmed,
         teamId: phase.activeTeamId,
         allowCorrections: settings.answerCorrections,
       });
 
-      setSubmissions((prev) => ({
-        ...prev,
-        [submissionKey(prompt.id, phase.activeTeamId)]: evaluated,
-      }));
-      synth.playTierReveal(evaluated.tier);
+      // Unrecognized answer while time remains: reject with shake & helpful hint instead of instant elimination
+      if (evaluated.tier === "miss" && !force) {
+        const feedback = getRejectionFeedback({ prompt, rawInput: trimmed });
+        synth.playReject();
+        setRejection({
+          message: feedback.message,
+          suggestion: feedback.suggestion,
+          rawInput: trimmed,
+          nonce: Date.now(),
+        });
+        return;
+      }
+
+      setRejection(null);
+
+      // Forced miss (Host Judge) -> go straight to Reveal so host can pick a tier
+      if (evaluated.tier === "miss") {
+        setSubmissions((prev) => ({
+          ...prev,
+          [submissionKey(prompt.id, phase.activeTeamId)]: evaluated,
+        }));
+        synth.playTierReveal("miss");
+        setPhase({
+          kind: "reveal",
+          promptIndex: phase.promptIndex,
+          revealedTeamId: phase.activeTeamId,
+        });
+        return;
+      }
+
+      // Valid answer -> play Krillion sinking animation!
+      const priorKey = submissionKey(prompt.id, phase.activeTeamId);
+      const priorPoints = submissions[priorKey]?.points ?? 0;
+      const currentStanding = standings.find(
+        (s) => s.team.id === phase.activeTeamId
+      );
+      const startPoints = Math.max(
+        0,
+        (currentStanding?.totalPoints ?? 0) - priorPoints
+      );
+      const startDepthMeters = pointsToDepth(startPoints);
+
+      setSinkingLivePoints(0);
+      synth.playDescend();
       setPhase({
-        kind: "reveal",
+        kind: "sinking",
         promptIndex: phase.promptIndex,
-        revealedTeamId: phase.activeTeamId,
+        sinkingTeamId: phase.activeTeamId,
+        startDepthMeters,
+        startPoints,
+        submission: evaluated,
       });
     },
-    [phase, prompts, settings.answerCorrections]
+    [phase, prompts, settings.answerCorrections, standings, submissions]
   );
+
+  const handleSinkingProgress = useCallback((livePts: number) => {
+    setSinkingLivePoints(livePts);
+  }, []);
+
+  const handleSinkingComplete = useCallback(() => {
+    setPhase((prev) => {
+      if (prev.kind !== "sinking") return prev;
+      const prompt = prompts[prev.promptIndex];
+      if (prompt) {
+        setSubmissions((subs) => ({
+          ...subs,
+          [submissionKey(prompt.id, prev.sinkingTeamId)]: prev.submission,
+        }));
+      }
+      synth.playTierReveal(prev.submission.tier);
+      return {
+        kind: "reveal",
+        promptIndex: prev.promptIndex,
+        revealedTeamId: prev.sinkingTeamId,
+      };
+    });
+  }, [prompts]);
 
   // Countdown timer tick during answering phase
   useEffect(() => {
@@ -241,6 +338,7 @@ export function App() {
 
   function handleSelectTeam(teamId: string) {
     if (phase.kind !== "answering") return;
+    setRejection(null);
     setPhase({ ...phase, activeTeamId: teamId });
     synth.playClick();
   }
@@ -260,6 +358,7 @@ export function App() {
 
   function handleReenterAnswer(teamId: string) {
     if (phase.kind !== "reveal" && phase.kind !== "round_recap") return;
+    setRejection(null);
     setSecondsLeft(settings.timerSeconds);
     setTimerPaused(false);
     setPhase({
@@ -330,19 +429,33 @@ export function App() {
   const activeTeamId =
     phase.kind === "answering"
       ? phase.activeTeamId
-      : phase.kind === "reveal"
-        ? phase.revealedTeamId
-        : standings[0]?.team.id ?? null;
+      : phase.kind === "sinking"
+        ? phase.sinkingTeamId
+        : phase.kind === "reveal"
+          ? phase.revealedTeamId
+          : standings[0]?.team.id ?? null;
 
   const activeStanding =
     standings.find((s) => s.team.id === activeTeamId) ?? standings[0];
 
+  const liveOverride =
+    phase.kind === "sinking"
+      ? {
+          teamId: phase.sinkingTeamId,
+          totalPoints: phase.startPoints + sinkingLivePoints,
+          depthMeters:
+            phase.startDepthMeters + sinkingLivePoints * METERS_PER_POINT,
+        }
+      : null;
+
   const visualDepthMeters =
     phase.kind === "intro"
       ? 0
-      : activeStanding
-        ? activeStanding.depthMeters
-        : 0;
+      : liveOverride
+        ? liveOverride.depthMeters
+        : activeStanding
+          ? activeStanding.depthMeters
+          : 0;
 
   const isUrgent =
     phase.kind === "answering" &&
@@ -374,6 +487,7 @@ export function App() {
         depthMeters={visualDepthMeters}
         isIntro={phase.kind === "intro"}
         isDone={phase.kind === "done"}
+        hideAmbientKrill={phase.kind === "sinking"}
         activeLabel={teams.length > 1 ? "NOW" : "YOU"}
         isUrgent={isUrgent}
       />
@@ -383,6 +497,7 @@ export function App() {
         promptIndex={currentPromptIndex}
         totalPrompts={prompts.length}
         activeTeamId={activeTeamId}
+        liveOverride={liveOverride}
         standings={standings}
         currentPromptSubmissions={currentPromptSubmissions}
         soundEnabled={settings.soundEnabled}
@@ -421,6 +536,8 @@ export function App() {
           timerSeconds={settings.timerSeconds}
           secondsLeft={secondsLeft}
           timerPaused={timerPaused}
+          rejection={rejection}
+          onClearRejection={() => setRejection(null)}
           onSkipDescending={handleFinishDescending}
           onTogglePause={() => setTimerPaused((p) => !p)}
           onResetTimer={() => {
@@ -429,6 +546,17 @@ export function App() {
             synth.playClick();
           }}
           onSubmitAnswer={handleSubmitAnswer}
+        />
+      )}
+
+      {phase.kind === "sinking" && (
+        <SinkingView
+          team={activeTeamObj}
+          isMultiTeam={teams.length > 1}
+          submission={phase.submission}
+          lowPowerMode={settings.lowPowerMode}
+          onProgress={handleSinkingProgress}
+          onComplete={handleSinkingComplete}
         />
       )}
 

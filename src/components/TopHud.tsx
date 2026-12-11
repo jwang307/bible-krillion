@@ -7,6 +7,11 @@ interface TopHudProps {
   promptIndex: number;
   totalPrompts: number;
   activeTeamId: string | null;
+  liveOverride?: {
+    teamId: string;
+    depthMeters: number;
+    totalPoints: number;
+  } | null;
   standings: readonly TeamStanding[];
   currentPromptSubmissions: Readonly<Record<string, RoundSubmission | undefined>>;
   soundEnabled: boolean;
@@ -22,6 +27,7 @@ export function TopHud({
   promptIndex,
   totalPrompts,
   activeTeamId,
+  liveOverride = null,
   standings,
   currentPromptSubmissions,
   soundEnabled,
@@ -33,8 +39,18 @@ export function TopHud({
 }: TopHudProps) {
   const activeStanding =
     standings.find((s) => s.team.id === activeTeamId) ?? standings[0];
-  const displayDepth = activeStanding ? activeStanding.depthMeters : 0;
-  const displayScore = activeStanding ? activeStanding.totalPoints : 0;
+  const useOverride =
+    liveOverride !== null && liveOverride.teamId === activeStanding?.team.id;
+  const displayDepth = useOverride
+    ? liveOverride.depthMeters
+    : activeStanding
+      ? activeStanding.depthMeters
+      : 0;
+  const displayScore = useOverride
+    ? liveOverride.totalPoints
+    : activeStanding
+      ? activeStanding.totalPoints
+      : 0;
 
   return (
     <header style={{ position: "relative", zIndex: 35 }}>
@@ -131,7 +147,7 @@ export function TopHud({
               style={{
                 maxWidth: "780px",
                 margin: "12px auto 0",
-                padding: "0 16px",
+                padding: "0 64px",
               }}
             >
               <div

@@ -207,6 +207,51 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length] ?? 0;
 }
 
+const NEW_TESTAMENT_BOOKS = new Set([
+  "matthew",
+  "mark",
+  "luke",
+  "john",
+  "acts",
+  "romans",
+  "1 corinthians",
+  "2 corinthians",
+  "galatians",
+  "ephesians",
+  "philippians",
+  "colossians",
+  "1 thessalonians",
+  "2 thessalonians",
+  "1 timothy",
+  "2 timothy",
+  "titus",
+  "philemon",
+  "hebrews",
+  "james",
+  "1 peter",
+  "2 peter",
+  "1 john",
+  "2 john",
+  "3 john",
+  "jude",
+  "revelation",
+  "revelations",
+]);
+
+/** Phonetic key tolerant of common Bible spelling mix-ups (ph/f, z/s, c/k, double letters, vowels). */
+export function phoneticKey(normalized: string): string {
+  return normalized
+    .replace(/ph/g, "f")
+    .replace(/ch/g, "k")
+    .replace(/ck/g, "k")
+    .replace(/[cq]/g, "k")
+    .replace(/z/g, "s")
+    .replace(/y/g, "i")
+    .replace(/([a-z])\1+/g, "$1")
+    .replace(/([bcdfgjklmnpqrstvwxz])h/g, "$1")
+    .replace(/\s+/g, "");
+}
+
 function getCandidateStrings(answer: PromptAnswer): string[] {
   const list = [answer.canonical, ...(answer.aliases ?? [])];
   // Also allow matching without parenthetical clarifiers, e.g. "Mary (mother of Jesus)" -> "Mary"
@@ -215,6 +260,77 @@ function getCandidateStrings(answer: PromptAnswer): string[] {
     list.push(stripped);
   }
   return list;
+}
+
+export interface RejectionFeedback {
+  readonly message: string;
+  readonly suggestion: string | null;
+}
+
+export function getRejectionFeedback(params: {
+  prompt: GamePrompt;
+  rawInput: string;
+}): RejectionFeedback {
+  const { prompt, rawInput } = params;
+  const trimmed = rawInput.trim();
+  const normalized = normalizeAnswer(trimmed);
+
+  if (prompt.id === "ot-book" && normalized) {
+    if (NEW_TESTAMENT_BOOKS.has(normalized)) {
+      return {
+        message: `“${trimmed}” is a New Testament book — try an Old Testament book!`,
+        suggestion: null,
+      };
+    }
+    for (const nt of NEW_TESTAMENT_BOOKS) {
+      if (normalized.length >= 5 && levenshtein(normalized, nt) <= 1) {
+        return {
+          message: `“${trimmed}” is in the New Testament — try an Old Testament book!`,
+          suggestion: null,
+        };
+      }
+    }
+  }
+
+  // Look for a close "Did you mean?" candidate (prefix or looser fuzzy match)
+  let bestSuggestion: string | null = null;
+  let bestScore = Number.POSITIVE_INFINITY;
+
+  if (normalized.length >= 3) {
+    const inputPhon = phoneticKey(normalized);
+    for (const answer of prompt.answers) {
+      for (const candidate of getCandidateStrings(answer)) {
+        const normCand = normalizeAnswer(candidate);
+        if (!normCand) continue;
+
+        // Strong prefix match (e.g. "nebuch" -> "Nebuchadnezzar")
+        if (normalized.length >= 4 && normCand.startsWith(normalized)) {
+          const prefixScore = 0.5 + (normCand.length - normalized.length) * 0.05;
+          if (prefixScore < bestScore) {
+            bestScore = prefixScore;
+            bestSuggestion = answer.canonical;
+          }
+          continue;
+        }
+
+        const candPhon = phoneticKey(normCand);
+        const phonDist = levenshtein(inputPhon, candPhon);
+        const maxPhonDist = Math.max(1, Math.floor(Math.min(inputPhon.length, candPhon.length) * 0.42));
+        if (phonDist <= maxPhonDist) {
+          const score = phonDist + 1;
+          if (score < bestScore) {
+            bestScore = score;
+            bestSuggestion = answer.canonical;
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    message: `“${trimmed}” didn’t land — try again!`,
+    suggestion: bestSuggestion,
+  };
 }
 
 export function evaluateSubmission(params: {
@@ -263,22 +379,51 @@ export function evaluateSubmission(params: {
     }
   }
 
-  // Pass 2: Fuzzy typo forgiveness when Answer Corrections is enabled
-  if (allowCorrections && normalized.length >= 4) {
-    const maxDist = normalized.length >= 8 ? 2 : 1;
+  // Pass 2 & 3: Phonetic + generous Levenshtein typo autocorrect when Answer Corrections is enabled
+  if (allowCorrections && normalized.length >= 3) {
+    const inputPhon = phoneticKey(normalized);
     let bestAnswer: PromptAnswer | null = null;
-    let bestDist = maxDist + 1;
+    let bestRank = Number.POSITIVE_INFINITY;
 
     for (const answer of prompt.answers) {
       for (const candidate of getCandidateStrings(answer)) {
         const normCand = normalizeAnswer(candidate);
-        if (!normCand || Math.abs(normCand.length - normalized.length) > maxDist) {
+        if (!normCand) continue;
+
+        const maxLen = Math.max(normalized.length, normCand.length);
+        const dist = levenshtein(normalized, normCand);
+        const candPhon = phoneticKey(normCand);
+        const phonDist = levenshtein(inputPhon, candPhon);
+
+        // Exact phonetic match (e.g. "Zefaniah" -> "Zephaniah", "Melkizedek" -> "Melchizedek", "Habacuc" -> "Habakkuk")
+        if (inputPhon.length >= 4 && inputPhon === candPhon) {
+          const rank = dist * 0.1;
+          if (rank < bestRank) {
+            bestRank = rank;
+            bestAnswer = answer;
+          }
           continue;
         }
-        const dist = levenshtein(normalized, normCand);
-        if (dist <= maxDist && dist < bestDist) {
-          bestDist = dist;
-          bestAnswer = answer;
+
+        // Generous edit distance scaled to word length (1 for 4-5, 2 for 6-8, 3 for 9+)
+        const maxDist = maxLen <= 4 ? 1 : maxLen <= 7 ? 2 : 3;
+        const withinRatio = dist / maxLen <= 0.36;
+        if (dist <= maxDist && withinRatio) {
+          const rank = 1 + dist + phonDist * 0.25;
+          if (rank < bestRank) {
+            bestRank = rank;
+            bestAnswer = answer;
+          }
+          continue;
+        }
+
+        // Near-phonetic match for tricky long Bible names (e.g. "Nebukadnazar", "Bartolomew", "Ecclesiasties")
+        if (inputPhon.length >= 6 && phonDist <= 1 && dist <= 4) {
+          const rank = 2 + phonDist + dist * 0.2;
+          if (rank < bestRank) {
+            bestRank = rank;
+            bestAnswer = answer;
+          }
         }
       }
     }

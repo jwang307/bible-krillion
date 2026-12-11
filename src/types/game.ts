@@ -70,6 +70,14 @@ export type GamePhase =
       readonly activeTeamId: string;
     }
   | {
+      readonly kind: "sinking";
+      readonly promptIndex: number;
+      readonly sinkingTeamId: string;
+      readonly startDepthMeters: number;
+      readonly startPoints: number;
+      readonly submission: RoundSubmission;
+    }
+  | {
       readonly kind: "reveal";
       readonly promptIndex: number;
       readonly revealedTeamId: string;

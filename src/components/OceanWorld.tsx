@@ -4,6 +4,7 @@ interface OceanWorldProps {
   depthMeters: number;
   isIntro: boolean;
   isDone: boolean;
+  hideAmbientKrill?: boolean;
   activeLabel?: string;
   isUrgent?: boolean;
 }
@@ -73,6 +74,7 @@ export function OceanWorld({
   depthMeters,
   isIntro,
   isDone,
+  hideAmbientKrill = false,
   activeLabel = "YOU",
   isUrgent = false,
 }: OceanWorldProps) {
@@ -238,8 +240,9 @@ export function OceanWorld({
           )}
 
           {/* Zone Landmark Watermark */}
-          {!isDone && (
+          {!isDone && !hideAmbientKrill && (
             <div
+              className="ds-zone-watermark"
               style={{
                 position: "absolute",
                 left: "24px",
@@ -255,7 +258,7 @@ export function OceanWorld({
           )}
 
           {/* Floating Companion Krill during gameplay */}
-          {!isDone && (
+          {!isDone && !hideAmbientKrill && (
             <div
               className="anim-krill"
               style={{

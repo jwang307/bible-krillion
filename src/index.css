@@ -727,6 +727,140 @@ select {
   padding: 24px;
 }
 
+/* Sinking Dive Animation Shaft */
+.ds-dive-shaft {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  height: 340px;
+  overflow: hidden;
+  background: rgba(7, 15, 29, 0.74);
+  border: 1px solid rgba(77, 227, 255, 0.22);
+  box-shadow:
+    inset 0 0 40px rgba(5, 10, 20, 0.9),
+    0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.ds-speed-lines {
+  position: absolute;
+  inset: -60px 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 11%,
+      rgba(77, 227, 255, 0.08) 11% calc(11% + 2px),
+      transparent calc(11% + 2px) 27%,
+      rgba(255, 93, 143, 0.06) 27% calc(27% + 2px),
+      transparent calc(27% + 2px) 49%
+    );
+  mask-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 24px,
+    #000 24px 58px,
+    transparent 58px 104px
+  );
+  animation: dive-streak 420ms linear infinite;
+}
+
+.ds-dive-bubble {
+  position: absolute;
+  bottom: -14px;
+  background: rgba(155, 242, 255, 0.55);
+  border: 1px solid rgba(232, 241, 255, 0.7);
+  animation: dive-bubble-up 620ms linear infinite;
+  pointer-events: none;
+}
+
+.ds-threshold-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  border-top: 2px dashed rgba(125, 147, 184, 0.35);
+  display: flex;
+  justify-content: center;
+  transform: translateY(-50%);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  pointer-events: none;
+}
+
+.ds-threshold-line > span {
+  transform: translateY(-55%);
+}
+
+.ds-diving-krill {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  transition: filter 160ms ease;
+}
+
+/* Rejection feedback banner + input shake */
+.ds-reject-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 7px 12px;
+  background: rgba(48, 12, 28, 0.92);
+  border: 1px solid var(--color-lumen-pink);
+  color: var(--color-foam);
+  font-size: 18px;
+  box-shadow: 0 0 14px rgba(255, 93, 143, 0.3);
+}
+
+.ds-input.ds-reject-shake {
+  border-color: var(--color-lumen-pink);
+  box-shadow: 0 0 16px rgba(255, 93, 143, 0.45);
+  animation: input-shake 320ms ease-in-out;
+}
+
+@keyframes dive-streak {
+  from {
+    transform: translateY(60px);
+  }
+  to {
+    transform: translateY(-44px);
+  }
+}
+
+@keyframes dive-bubble-up {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-370px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes input-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
 /* Animations */
 @keyframes sonar-spin {
   from {
@@ -855,6 +989,10 @@ select {
 }
 
 @media (max-width: 640px) {
+  .ds-zone-watermark {
+    display: none;
+  }
+
   .ds-hud {
     grid-template-columns: 112px 1fr 112px;
     padding: 10px 10px 0;

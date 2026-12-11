@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { GamePrompt, Team } from "../types/game";
 
+export interface RejectionState {
+  readonly message: string;
+  readonly suggestion: string | null;
+  readonly rawInput: string;
+  readonly nonce: number;
+}
+
 interface ActiveRoundProps {
   mode: "descending" | "answering";
   prompt: GamePrompt;
@@ -12,10 +19,12 @@ interface ActiveRoundProps {
   timerSeconds: number;
   secondsLeft: number;
   timerPaused: boolean;
+  rejection: RejectionState | null;
+  onClearRejection: () => void;
   onSkipDescending: () => void;
   onTogglePause: () => void;
   onResetTimer: () => void;
-  onSubmitAnswer: (rawInput: string) => void;
+  onSubmitAnswer: (rawInput: string, options?: { force?: boolean }) => void;
 }
 
 export function ActiveRound({
@@ -29,6 +38,8 @@ export function ActiveRound({
   timerSeconds,
   secondsLeft,
   timerPaused,
+  rejection,
+  onClearRejection,
   onSkipDescending,
   onTogglePause,
   onResetTimer,
@@ -63,8 +74,11 @@ export function ActiveRound({
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    onSubmitAnswer(input);
-    setInput("");
+    const trimmed = input.trim();
+    onSubmitAnswer(trimmed);
+    if (!trimmed) {
+      setInput("");
+    }
   }
 
   const isTimed = timerSeconds > 0;
@@ -198,6 +212,54 @@ export function ActiveRound({
       {/* Bottom Answer Dock */}
       <div className="ds-dock">
         <div className="ds-dock-inner">
+          {rejection && (
+            <div className="ds-reject-banner" role="alert">
+              <span>{rejection.message}</span>
+              <div style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}>
+                {rejection.suggestion && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const chosen = rejection.suggestion!;
+                      setInput("");
+                      onSubmitAnswer(chosen);
+                    }}
+                    style={{
+                      background: "rgba(77, 227, 255, 0.16)",
+                      border: "1px solid var(--color-lumen-cyan)",
+                      color: "var(--color-lumen-cyan)",
+                      padding: "2px 10px",
+                      fontSize: "16px",
+                      letterSpacing: "0.08em",
+                      cursor: "pointer",
+                    }}
+                  >
+                    DID YOU MEAN &ldquo;{rejection.suggestion}&rdquo;?
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSubmitAnswer(rejection.rawInput, { force: true });
+                    setInput("");
+                  }}
+                  style={{
+                    background: "transparent",
+                    border: "1px solid rgba(255, 209, 102, 0.5)",
+                    color: "var(--color-tier-krillion)",
+                    padding: "2px 8px",
+                    fontSize: "15px",
+                    letterSpacing: "0.08em",
+                    cursor: "pointer",
+                  }}
+                  title="Lock in anyway so the host can score it manually"
+                >
+                  HOST JUDGE →
+                </button>
+              </div>
+            </div>
+          )}
+
           {totalTeams > 1 && (
             <div
               style={{
@@ -310,10 +372,15 @@ export function ActiveRound({
               <input
                 ref={inputRef}
                 type="text"
-                className="ds-input"
+                className={`ds-input ${rejection ? "ds-reject-shake" : ""}`}
                 placeholder={`type one answer for ${activeTeam.name}…`}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  if (rejection) {
+                    onClearRejection();
+                  }
+                }}
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck={false}

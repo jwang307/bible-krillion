@@ -76,6 +76,17 @@ class RetroSynth {
     this.playTone(480, 0.18, "sine", 0.03, 0.06, 200);
   }
 
+  playTierPass(step: number): void {
+    const notes = [330, 440, 554, 659, 880];
+    const freq = notes[Math.min(notes.length - 1, Math.max(0, step - 1))] ?? 440;
+    this.playTone(freq, 0.12, "triangle", 0.055, 0, freq * 1.12);
+  }
+
+  playReject(): void {
+    this.playTone(190, 0.14, "sawtooth", 0.05, 0, 130);
+    this.playTone(145, 0.14, "sawtooth", 0.045, 0.09, 105);
+  }
+
   playTierReveal(tier: RarityTier): void {
     switch (tier) {
       case "miss":
