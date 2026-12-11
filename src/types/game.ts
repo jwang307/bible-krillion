@@ -75,6 +75,8 @@ export type GamePhase =
       readonly sinkingTeamId: string;
       readonly startDepthMeters: number;
       readonly startPoints: number;
+      readonly startTimeMs: number;
+      readonly durationMs: number;
       readonly submission: RoundSubmission;
     }
   | {

@@ -173,7 +173,7 @@ export function App() {
         return;
       }
 
-      // Valid answer -> play Krillion sinking animation!
+      // Valid answer -> play continuous open-ocean Krillion sinking plunge!
       const priorKey = submissionKey(prompt.id, phase.activeTeamId);
       const priorPoints = submissions[priorKey]?.points ?? 0;
       const currentStanding = standings.find(
@@ -184,6 +184,7 @@ export function App() {
         (currentStanding?.totalPoints ?? 0) - priorPoints
       );
       const startDepthMeters = pointsToDepth(startPoints);
+      const durationMs = 1100 + evaluated.points * 15;
 
       setSinkingLivePoints(0);
       synth.playDescend();
@@ -193,6 +194,8 @@ export function App() {
         sinkingTeamId: phase.activeTeamId,
         startDepthMeters,
         startPoints,
+        startTimeMs: performance.now(),
+        durationMs,
         submission: evaluated,
       });
     },
@@ -481,13 +484,27 @@ export function App() {
       ? getNextUnansweredTeam(currentPrompt.id, submissions, phase.revealedTeamId)
       : null;
 
+  const sinkingDiveSpec =
+    phase.kind === "sinking"
+      ? {
+          startDepthMeters: phase.startDepthMeters,
+          targetDepthMeters:
+            phase.startDepthMeters + phase.submission.depthMeters,
+          startTimeMs: phase.startTimeMs,
+          durationMs: phase.durationMs,
+          finalTier: phase.submission.tier,
+        }
+      : null;
+
   return (
     <div className={`ds-world-shell ${settings.lowPowerMode ? "low-power" : ""}`}>
       <OceanWorld
         depthMeters={visualDepthMeters}
         isIntro={phase.kind === "intro"}
         isDone={phase.kind === "done"}
-        hideAmbientKrill={phase.kind === "sinking"}
+        lowPowerMode={settings.lowPowerMode}
+        sinkingDive={sinkingDiveSpec}
+        landedTier={phase.kind === "reveal" && revealedSub ? revealedSub.tier : null}
         activeLabel={teams.length > 1 ? "NOW" : "YOU"}
         isUrgent={isUrgent}
       />
@@ -554,6 +571,8 @@ export function App() {
           team={activeTeamObj}
           isMultiTeam={teams.length > 1}
           submission={phase.submission}
+          startTimeMs={phase.startTimeMs}
+          durationMs={phase.durationMs}
           lowPowerMode={settings.lowPowerMode}
           onProgress={handleSinkingProgress}
           onComplete={handleSinkingComplete}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type {
   GamePrompt,
   RarityTier,
@@ -5,11 +6,7 @@ import type {
   Team,
   TeamStanding,
 } from "../types/game";
-import {
-  formatDepth,
-  SCORED_TIERS,
-  TIER_META,
-} from "../engine/scoring";
+import { formatDepth, SCORED_TIERS, TIER_META } from "../engine/scoring";
 import { TierSprite } from "./PixelSprites";
 
 interface RevealViewProps {
@@ -41,6 +38,8 @@ export function RevealView({
   onReenterAnswer,
   onContinue,
 }: RevealViewProps) {
+  const [showHostOverride, setShowHostOverride] = useState(false);
+
   const isFinalPrompt = promptIndex >= totalPrompts - 1;
   const isMultiTeam = standings.length > 1;
 
@@ -76,17 +75,17 @@ export function RevealView({
             <span
               style={{
                 color: "var(--color-lumen-cyan)",
-                fontSize: "17px",
+                fontSize: "19px",
                 letterSpacing: "0.22em",
               }}
             >
-              PROMPT {promptIndex + 1} STANDINGS
+              ROUND {promptIndex + 1} STANDINGS
             </span>
             <span
               style={{
                 color: "var(--color-drift)",
                 fontSize: "16px",
-                letterSpacing: "0.1em",
+                letterSpacing: "0.08em",
               }}
             >
               {prompt.prompt}
@@ -211,7 +210,7 @@ export function RevealView({
     );
   }
 
-  // Individual team reveal matching Krillion's signature reveal screen
+  // Clean Krillion-style individual reveal
   if (!revealedTeam || !submission) {
     return null;
   }
@@ -278,7 +277,7 @@ export function RevealView({
         <h2
           style={{
             margin: "0 0 8px",
-            fontSize: "clamp(42px, 8vw, 60px)",
+            fontSize: "clamp(44px, 8vw, 64px)",
             lineHeight: 0.95,
             letterSpacing: "0.14em",
             color: meta.color,
@@ -306,7 +305,7 @@ export function RevealView({
             style={{
               fontSize: "16px",
               color: "var(--color-lumen-cyan)",
-              marginBottom: "8px",
+              marginBottom: "6px",
               letterSpacing: "0.08em",
             }}
           >
@@ -319,11 +318,11 @@ export function RevealView({
             style={{
               fontSize: "16px",
               color: "var(--color-tier-krillion)",
-              marginBottom: "8px",
+              marginBottom: "6px",
               letterSpacing: "0.08em",
             }}
           >
-            ★ host judge override applied
+            ★ host judge override
           </div>
         )}
 
@@ -332,7 +331,6 @@ export function RevealView({
           className="tabular-nums"
           style={{
             fontSize: "28px",
-            marginBottom: "10px",
             letterSpacing: "0.08em",
           }}
         >
@@ -343,42 +341,12 @@ export function RevealView({
           </span>
         </div>
 
-        {/* Flavor Line */}
-        <p
-          style={{
-            margin: "0 0 8px",
-            fontSize: "21px",
-            color: "var(--color-drift)",
-          }}
-        >
-          {meta.flavor}
-        </p>
-
-        {/* Optional Scripture / Fun Fact Note */}
-        {submission.note && (
-          <p
-            style={{
-              margin: "0 auto 18px",
-              maxWidth: "460px",
-              fontSize: "18px",
-              color: "rgba(232, 241, 255, 0.8)",
-              background: "rgba(11, 21, 38, 0.72)",
-              border: "1px solid var(--color-line)",
-              padding: "8px 14px",
-            }}
-          >
-            {submission.note}
-          </p>
-        )}
-
         {/* Primary Continue CTA */}
         <div
           style={{
-            marginTop: "24px",
+            marginTop: "28px",
             display: "flex",
             justifyContent: "center",
-            gap: "12px",
-            flexWrap: "wrap",
           }}
         >
           <button
@@ -390,52 +358,52 @@ export function RevealView({
           </button>
         </div>
 
-        {/* Host Judge Override Bar */}
+        {/* Unobtrusive Host Controls Toggle */}
         <div
           style={{
-            marginTop: "28px",
-            padding: "12px 14px",
-            background: "rgba(11, 21, 38, 0.78)",
-            border: "1px solid var(--color-line)",
+            marginTop: "20px",
+            display: "flex",
+            justifyContent: "center",
+            gap: "18px",
+            fontSize: "16px",
+            letterSpacing: "0.1em",
           }}
         >
-          <div
+          <button
+            type="button"
+            onClick={() => setShowHostOverride((prev) => !prev)}
             style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "8px",
-              gap: "8px",
+              background: "transparent",
+              border: "none",
+              color: "var(--color-drift)",
+              cursor: "pointer",
+              padding: "2px 4px",
             }}
           >
-            <span
-              style={{
-                fontSize: "14px",
-                letterSpacing: "0.18em",
-                color: "var(--color-drift)",
-              }}
-            >
-              HOST JUDGE OVERRIDE
-            </span>
-            <button
-              type="button"
-              onClick={() => onReenterAnswer(revealedTeam.id)}
-              style={{
-                background: "transparent",
-                border: "none",
-                color: "var(--color-lumen-cyan)",
-                fontSize: "15px",
-                letterSpacing: "0.1em",
-                cursor: "pointer",
-                textDecoration: "underline",
-              }}
-            >
-              re-type answer
-            </button>
-          </div>
+            {showHostOverride ? "▾ hide host override" : "▸ host override"}
+          </button>
+          <button
+            type="button"
+            onClick={() => onReenterAnswer(revealedTeam.id)}
+            style={{
+              background: "transparent",
+              border: "none",
+              color: "var(--color-drift)",
+              cursor: "pointer",
+              padding: "2px 4px",
+            }}
+          >
+            re-type answer
+          </button>
+        </div>
 
+        {showHostOverride && (
           <div
             style={{
+              marginTop: "12px",
+              padding: "10px 12px",
+              background: "rgba(11, 21, 38, 0.85)",
+              border: "1px solid var(--color-line-strong)",
               display: "flex",
               flexWrap: "wrap",
               justifyContent: "center",
@@ -467,7 +435,7 @@ export function RevealView({
               );
             })}
           </div>
-        </div>
+        )}
       </div>
     </main>
   );
