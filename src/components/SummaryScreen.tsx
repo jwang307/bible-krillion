@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type {
   GamePrompt,
   RarityTier,
@@ -45,36 +45,6 @@ export function SummaryScreen({
   const activeBearing = activeStanding
     ? getBearingBracket(activeStanding.totalPoints)
     : BEARING_BRACKETS[0]!;
-
-  // Smooth Gaussian bell curve points (0..maxScore, centered ~36% of maxScore like Krillion's ~250/700)
-  const bellCurve = useMemo(() => {
-    const mean = maxScore * 0.37;
-    const sigma = maxScore * 0.16;
-    const width = 560;
-    const height = 140;
-    const pts: string[] = [];
-    const steps = 64;
-    for (let i = 0; i <= steps; i += 1) {
-      const score = (i / steps) * maxScore;
-      const x = (i / steps) * width;
-      const z = (score - mean) / sigma;
-      const yVal = Math.exp(-0.5 * z * z);
-      const y = height - 10 - yVal * (height - 24);
-      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-    }
-    const linePath = `M ${pts.join(" L ")}`;
-    const areaPath = `M 0,${height - 10} L ${pts.join(" L ")} L ${width},${height - 10} Z`;
-
-    const scoreToCoords = (score: number) => {
-      const clamped = Math.max(0, Math.min(maxScore, score));
-      const x = (clamped / maxScore) * width;
-      const z = (clamped - mean) / sigma;
-      const y = height - 10 - Math.exp(-0.5 * z * z) * (height - 24);
-      return { x, y };
-    };
-
-    return { width, height, linePath, areaPath, scoreToCoords };
-  }, [maxScore]);
 
   async function handleCopyResult() {
     const text = formatShareText({ standings, prompts });
@@ -205,7 +175,7 @@ export function SummaryScreen({
                 whiteSpace: "nowrap",
               }}
             >
-              TEAM STANDINGS · SELECT TO INSPECT
+              TEAM STANDINGS
             </span>
             <span
               style={{
@@ -330,104 +300,6 @@ export function SummaryScreen({
           </div>
         </section>
       )}
-
-      {/* Bell-Curve Distribution Graph */}
-      <section style={{ marginBottom: "28px" }}>
-        <svg
-          viewBox={`0 0 ${bellCurve.width} ${bellCurve.height + 24}`}
-          style={{ width: "100%", height: "auto", overflow: "visible" }}
-          aria-label="Score distribution bell curve"
-        >
-          <defs>
-            <linearGradient id="bellFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#4de3ff" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#4de3ff" stopOpacity="0.02" />
-            </linearGradient>
-          </defs>
-
-          <path d={bellCurve.areaPath} fill="url(#bellFill)" />
-          <path
-            d={bellCurve.linePath}
-            fill="none"
-            stroke="#4de3ff"
-            strokeWidth="2.5"
-          />
-
-          {/* Baseline */}
-          <line
-            x1="0"
-            y1={bellCurve.height - 10}
-            x2={bellCurve.width}
-            y2={bellCurve.height - 10}
-            stroke="#1b3050"
-            strokeWidth="1"
-          />
-
-          {/* X-axis ticks */}
-          {[0, 100, 200, 300, 400, 500, 600, 700]
-            .filter((v) => v <= maxScore)
-            .map((tick) => {
-              const x = (tick / maxScore) * bellCurve.width;
-              return (
-                <g key={tick}>
-                  <line
-                    x1={x}
-                    y1={bellCurve.height - 10}
-                    x2={x}
-                    y2={bellCurve.height - 4}
-                    stroke="#3d4f6e"
-                    strokeWidth="1"
-                  />
-                  <text
-                    x={x}
-                    y={bellCurve.height + 14}
-                    textAnchor="middle"
-                    fill="#7d93b8"
-                    fontSize="14"
-                    fontFamily="VT323, monospace"
-                  >
-                    {tick}
-                  </text>
-                </g>
-              );
-            })}
-
-          {/* Team vertical markers */}
-          {standings.map((standing) => {
-            const { x, y } = bellCurve.scoreToCoords(standing.totalPoints);
-            const isSelected = standing.team.id === activeStanding.team.id;
-            const color = isMultiTeam
-              ? standing.team.color
-              : "var(--color-lumen-pink)";
-            return (
-              <g key={standing.team.id} opacity={isSelected ? 1 : 0.6}>
-                <line
-                  x1={x}
-                  y1={y}
-                  x2={x}
-                  y2={bellCurve.height - 10}
-                  stroke={color}
-                  strokeWidth={isSelected ? 3 : 1.5}
-                  strokeDasharray={isSelected ? undefined : "4 3"}
-                />
-                <circle cx={x} cy={y} r={isSelected ? 5.5 : 3.5} fill={color} />
-                {isSelected && (
-                  <text
-                    x={x}
-                    y={Math.max(14, y - 10)}
-                    textAnchor="middle"
-                    fill={color}
-                    fontSize="16"
-                    fontFamily="VT323, monospace"
-                  >
-                    {isMultiTeam ? standing.team.name.toUpperCase() : "YOU"}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-        </svg>
-      </section>
 
       {/* DIVE LOG · DEEPER = RARER */}
       <section style={{ marginBottom: "28px" }}>
@@ -686,7 +558,7 @@ export function SummaryScreen({
               whiteSpace: "nowrap",
             }}
           >
-            THE CATCH · TAP A ROUND FOR EVERY ANSWER
+            THE CATCH
           </span>
           <span
             style={{
