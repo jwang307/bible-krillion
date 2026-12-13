@@ -136,9 +136,9 @@ select {
 /* Chromatic title */
 .ds-logo {
   font-family: var(--font-display);
-  font-size: clamp(64px, 16vw, 128px);
+  font-size: clamp(64px, 15vw, 124px);
   line-height: 0.88;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--color-foam);
   text-shadow:
     -4px 3px var(--color-lumen-pink),
@@ -146,7 +146,12 @@ select {
     0 0 30px rgba(77, 227, 255, 0.35);
   margin: 0;
   user-select: none;
-  animation: krillion-flicker 8s infinite;
+  animation: krillion-flicker 5s step-end infinite;
+}
+
+.ds-logo-letter {
+  display: inline-block;
+  animation: ds-bob-letter 3.2s ease-in-out infinite;
 }
 
 .ds-logo-sm {
@@ -623,14 +628,38 @@ select {
   padding: 24px;
 }
 
-/* Open-ocean Krill trail bubbles during sinking plunge */
-.ds-krill-trail-bubble {
-  position: absolute;
-  top: 50%;
-  background: rgba(155, 242, 255, 0.65);
-  border: 1px solid rgba(232, 241, 255, 0.8);
-  animation: krill-trail-up 540ms linear infinite;
+/* Plunging Answer Chip (exact krillion.io .ds-chip) */
+.ds-chip {
+  background: rgba(11, 21, 38, 0.94);
+  border: 2px solid var(--color-lumen-cyan);
+  padding: 10px 22px;
   pointer-events: none;
+}
+
+.ds-chip-gold {
+  animation: ds-gold-pulse 0.7s ease-in-out infinite alternate;
+}
+
+/* Real krillion.io spring-overshoot reveal, bobbing icon, rising CTA, & score slam */
+.ds-banner-in {
+  animation: ds-banner-in 0.75s cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
+}
+
+.ds-icon-bob {
+  display: inline-block;
+  animation: ds-icon-bob 2.6s ease-in-out infinite;
+}
+
+.ds-rise-in {
+  animation: ds-rise-in 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.ds-btn-bob {
+  animation: ds-btn-bob 2.1s ease-in-out infinite;
+}
+
+.ds-score-slam {
+  animation: ds-score-slam 0.55s cubic-bezier(0.2, 1.7, 0.4, 1);
 }
 
 /* Rejection feedback banner + input shake */
@@ -655,14 +684,82 @@ select {
   animation: input-shake 320ms ease-in-out;
 }
 
-@keyframes krill-trail-up {
+@keyframes ds-bob-letter {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ds-btn-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes ds-gold-pulse {
+  from {
+    box-shadow:
+      0 0 22px rgba(255, 209, 102, 0.6),
+      inset 0 0 12px rgba(255, 209, 102, 0.25);
+  }
+  to {
+    box-shadow:
+      0 0 42px rgba(255, 209, 102, 0.95),
+      inset 0 0 22px rgba(255, 209, 102, 0.45);
+  }
+}
+
+@keyframes ds-banner-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ds-icon-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes ds-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ds-score-slam {
   0% {
-    transform: translate(-50%, -8px) scale(0.9);
-    opacity: 0.85;
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.42) rotate(-2deg);
+    color: var(--color-tier-krillion);
+    text-shadow: 0 0 22px rgba(255, 209, 102, 0.9);
   }
   100% {
-    transform: translate(-50%, -130px) scale(0.5);
-    opacity: 0;
+    transform: scale(1) rotate(0deg);
   }
 }
 
@@ -802,7 +899,10 @@ select {
 
 .low-power .anim-krill,
 .low-power .anim-boat,
-.low-power .ds-logo {
+.low-power .ds-logo,
+.low-power .ds-logo-letter,
+.low-power .ds-btn-bob,
+.low-power .ds-icon-bob {
   animation: none;
 }
 

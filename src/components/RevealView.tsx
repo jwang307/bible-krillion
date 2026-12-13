@@ -240,37 +240,38 @@ export function RevealView({
         textAlign: "center",
       }}
     >
-      <div className="anim-reveal" style={{ maxWidth: "560px", width: "100%" }}>
+      <div className="ds-banner-in" style={{ maxWidth: "560px", width: "100%" }}>
         {isMultiTeam && (
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "4px 14px",
-              marginBottom: "14px",
-              background: "rgba(11, 21, 38, 0.9)",
-              border: `1px solid ${revealedTeam.color}`,
-              fontSize: "19px",
-              letterSpacing: "0.14em",
-              color: revealedTeam.color,
-            }}
-          >
+          <div style={{ marginBottom: "14px" }}>
             <span
               style={{
-                width: "9px",
-                height: "9px",
-                background: revealedTeam.color,
-                display: "inline-block",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "4px 14px",
+                background: "rgba(11, 21, 38, 0.9)",
+                border: `1px solid ${revealedTeam.color}`,
+                fontSize: "19px",
+                letterSpacing: "0.14em",
+                color: revealedTeam.color,
               }}
-            />
-            {revealedTeam.name.toUpperCase()}
+            >
+              <span
+                style={{
+                  width: "9px",
+                  height: "9px",
+                  background: revealedTeam.color,
+                  display: "inline-block",
+                }}
+              />
+              {revealedTeam.name.toUpperCase()}
+            </span>
           </div>
         )}
 
         {/* Creature Icon */}
-        <div style={{ marginBottom: "12px" }}>
-          <TierSprite tier={submission.tier} size={76} />
+        <div className="ds-icon-bob" style={{ marginBottom: "12px" }}>
+          <TierSprite tier={submission.tier} size={82} />
         </div>
 
         {/* Tier Heading */}
@@ -343,6 +344,7 @@ export function RevealView({
 
         {/* Primary Continue CTA */}
         <div
+          className="ds-rise-in"
           style={{
             marginTop: "28px",
             display: "flex",

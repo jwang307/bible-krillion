@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { synth } from "./audio/synth";
 import { ActiveRound, type RejectionState } from "./components/ActiveRound";
 import { LandingScreen } from "./components/LandingScreen";
-import { OceanWorld } from "./components/OceanWorld";
+import { OceanWorld, type MascotMode } from "./components/OceanWorld";
 import { RevealView } from "./components/RevealView";
 import { SettingsModal } from "./components/SettingsModal";
 import { SinkingView } from "./components/SinkingView";
@@ -49,6 +49,10 @@ export function App() {
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [rejection, setRejection] = useState<RejectionState | null>(null);
   const [sinkingLivePoints, setSinkingLivePoints] = useState<number>(0);
+  const [scoreSlam, setScoreSlam] = useState<{ nonce: number; gold: boolean }>({
+    nonce: 0,
+    gold: false,
+  });
 
   const prompts = BIBLE_PROMPTS;
 
@@ -184,7 +188,16 @@ export function App() {
         (currentStanding?.totalPoints ?? 0) - priorPoints
       );
       const startDepthMeters = pointsToDepth(startPoints);
-      const durationMs = 1100 + evaluated.points * 15;
+      // Real krillion.io tier-scaled dive durations
+      const tierDurations: Record<RarityTier, number> = {
+        miss: 400,
+        plankton: 2300,
+        schooler: 2600,
+        rare: 3100,
+        deep_cut: 3600,
+        krillion: 4000,
+      };
+      const durationMs = tierDurations[evaluated.tier];
 
       setSinkingLivePoints(0);
       synth.playDescend();
@@ -216,6 +229,10 @@ export function App() {
           [submissionKey(prompt.id, prev.sinkingTeamId)]: prev.submission,
         }));
       }
+      setScoreSlam({
+        nonce: Date.now(),
+        gold: prev.submission.tier === "krillion",
+      });
       synth.playTierReveal(prev.submission.tier);
       return {
         kind: "reveal",
@@ -224,6 +241,10 @@ export function App() {
       };
     });
   }, [prompts]);
+
+  const handleTierLineCrossed = useCallback((tierIndex: number) => {
+    synth.playTierPass(tierIndex);
+  }, []);
 
   // Countdown timer tick during answering phase
   useEffect(() => {
@@ -441,11 +462,12 @@ export function App() {
   const activeStanding =
     standings.find((s) => s.team.id === activeTeamId) ?? standings[0];
 
+  // During sinking, HUD DEPTH ticks up continuously while SCORE stays steady until landing (exact krillion.io!)
   const liveOverride =
     phase.kind === "sinking"
       ? {
           teamId: phase.sinkingTeamId,
-          totalPoints: phase.startPoints + sinkingLivePoints,
+          totalPoints: phase.startPoints,
           depthMeters:
             phase.startDepthMeters + sinkingLivePoints * METERS_PER_POINT,
         }
@@ -493,20 +515,25 @@ export function App() {
           startTimeMs: phase.startTimeMs,
           durationMs: phase.durationMs,
           finalTier: phase.submission.tier,
+          answerLabel:
+            phase.submission.matchedAnswer ?? phase.submission.rawInput,
         }
       : null;
+
+  const mascotMode: MascotMode =
+    phase.kind === "round_recap" ? "reveal" : phase.kind;
 
   return (
     <div className={`ds-world-shell ${settings.lowPowerMode ? "low-power" : ""}`}>
       <OceanWorld
         depthMeters={visualDepthMeters}
-        isIntro={phase.kind === "intro"}
-        isDone={phase.kind === "done"}
+        mascotMode={mascotMode}
         lowPowerMode={settings.lowPowerMode}
         sinkingDive={sinkingDiveSpec}
         landedTier={phase.kind === "reveal" && revealedSub ? revealedSub.tier : null}
         activeLabel={teams.length > 1 ? "NOW" : "YOU"}
         isUrgent={isUrgent}
+        onTierLineCrossed={handleTierLineCrossed}
       />
 
       <TopHud
@@ -515,6 +542,8 @@ export function App() {
         totalPrompts={prompts.length}
         activeTeamId={activeTeamId}
         liveOverride={liveOverride}
+        scoreSlamNonce={scoreSlam.nonce}
+        scoreSlamGold={scoreSlam.gold}
         standings={standings}
         currentPromptSubmissions={currentPromptSubmissions}
         soundEnabled={settings.soundEnabled}

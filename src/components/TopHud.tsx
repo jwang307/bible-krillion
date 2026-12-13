@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { RoundSubmission, TeamStanding } from "../types/game";
 import { formatDepth } from "../engine/scoring";
 import { IconMenu, IconSettings, IconSound, IconUsers } from "./PixelSprites";
@@ -12,6 +13,8 @@ interface TopHudProps {
     depthMeters: number;
     totalPoints: number;
   } | null;
+  scoreSlamNonce?: number;
+  scoreSlamGold?: boolean;
   standings: readonly TeamStanding[];
   currentPromptSubmissions: Readonly<Record<string, RoundSubmission | undefined>>;
   soundEnabled: boolean;
@@ -28,6 +31,8 @@ export function TopHud({
   totalPrompts,
   activeTeamId,
   liveOverride = null,
+  scoreSlamNonce = 0,
+  scoreSlamGold = false,
   standings,
   currentPromptSubmissions,
   soundEnabled,
@@ -46,11 +51,52 @@ export function TopHud({
     : activeStanding
       ? activeStanding.depthMeters
       : 0;
-  const displayScore = useOverride
+  const targetScore = useOverride
     ? liveOverride.totalPoints
     : activeStanding
       ? activeStanding.totalPoints
       : 0;
+
+  // Smooth quartic ease-out score counter (exact krillion.io HUD score animation!)
+  const [animatedScore, setAnimatedScore] = useState(targetScore);
+  const prevScoreRef = useRef(targetScore);
+  const prevTeamRef = useRef(activeTeamId);
+
+  useEffect(() => {
+    if (prevTeamRef.current !== activeTeamId) {
+      prevTeamRef.current = activeTeamId;
+      prevScoreRef.current = targetScore;
+      setAnimatedScore(targetScore);
+      return;
+    }
+    const from = prevScoreRef.current;
+    const to = targetScore;
+    if (from === to) return;
+
+    const dur = scoreSlamGold ? 950 : 650;
+    const start = performance.now();
+    let rafId = 0;
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 4);
+      const val = Math.round(from + (to - from) * eased);
+      setAnimatedScore(val);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        prevScoreRef.current = to;
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      prevScoreRef.current = to;
+    };
+  }, [targetScore, activeTeamId, scoreSlamGold]);
+
+  const displayScore = useOverride ? targetScore : animatedScore;
 
   return (
     <header style={{ position: "relative", zIndex: 35 }}>
@@ -137,7 +183,14 @@ export function TopHud({
 
             <div className="ds-pod ds-px-sm" style={{ textAlign: "right" }}>
               <div className="ds-pod-label">SCORE</div>
-              <div className="ds-pod-val-pink tabular-nums">{displayScore}</div>
+              <div
+                key={scoreSlamNonce > 0 ? `slam-${scoreSlamNonce}` : "steady"}
+                className={`ds-pod-val-pink tabular-nums ${
+                  scoreSlamNonce > 0 && scoreSlamGold ? "ds-score-slam" : ""
+                }`}
+              >
+                {displayScore}
+              </div>
             </div>
           </div>
 
