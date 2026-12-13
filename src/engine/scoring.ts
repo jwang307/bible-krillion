@@ -165,16 +165,24 @@ export function formatDepth(meters: number): string {
 }
 
 export function normalizeAnswer(raw: string): string {
-  return raw
+  const cleaned = raw
     .toLowerCase()
+    .replace(/&/g, " and ")
     .replace(/['’`]/g, "")
     .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\b(the|a|an|book of|gospel of|king|queen|prophet|prophetess|saint|st|city of)\b/g, " ")
     .replace(/\b(1st|first)\b/g, "1")
     .replace(/\b(2nd|second)\b/g, "2")
     .replace(/\b(3rd|third)\b/g, "3")
     .replace(/\s+/g, " ")
     .trim();
+
+  // Strip harmless articles unless stripping leaves an empty string
+  const withoutArticles = cleaned
+    .replace(/\b(the|a|an)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return withoutArticles || cleaned;
 }
 
 export function levenshtein(a: string, b: string): number {
@@ -303,9 +311,14 @@ export function getRejectionFeedback(params: {
         const normCand = normalizeAnswer(candidate);
         if (!normCand) continue;
 
-        // Strong prefix match (e.g. "nebuch" -> "Nebuchadnezzar")
-        if (normalized.length >= 4 && normCand.startsWith(normalized)) {
-          const prefixScore = 0.5 + (normCand.length - normalized.length) * 0.05;
+        const candPhon = phoneticKey(normCand);
+        // Strong prefix match (exact or phonetic, e.g. "nebuch" -> "Nebuchadnezzar", "skilf" -> "Skillfulness")
+        if (
+          normalized.length >= 4 &&
+          (normCand.startsWith(normalized) ||
+            (inputPhon.length >= 4 && candPhon.startsWith(inputPhon)))
+        ) {
+          const prefixScore = 0.5 + Math.abs(normCand.length - normalized.length) * 0.05;
           if (prefixScore < bestScore) {
             bestScore = prefixScore;
             bestSuggestion = answer.canonical;
@@ -313,7 +326,6 @@ export function getRejectionFeedback(params: {
           continue;
         }
 
-        const candPhon = phoneticKey(normCand);
         const phonDist = levenshtein(inputPhon, candPhon);
         const maxPhonDist = Math.max(1, Math.floor(Math.min(inputPhon.length, candPhon.length) * 0.42));
         if (phonDist <= maxPhonDist) {
@@ -357,7 +369,26 @@ export function evaluateSubmission(params: {
     };
   }
 
-  // Pass 1: Exact normalized match against canonical or aliases
+  // Pass 1a: Exact normalized match against canonical answer first
+  for (const answer of prompt.answers) {
+    if (normalizeAnswer(answer.canonical) === normalized) {
+      const meta = TIER_META[answer.tier];
+      return {
+        teamId,
+        promptId: prompt.id,
+        rawInput: trimmed,
+        matchedAnswer: answer.canonical,
+        wasCorrected: false,
+        wasHostOverride: false,
+        tier: answer.tier,
+        points: meta.points,
+        depthMeters: meta.depthMeters,
+        note: answer.note,
+      };
+    }
+  }
+
+  // Pass 1b: Exact normalized match against aliases / stripped parentheticals
   for (const answer of prompt.answers) {
     const candidates = getCandidateStrings(answer);
     for (const candidate of candidates) {

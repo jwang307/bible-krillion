@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BIBLE_PROMPTS } from "../data/prompts";
+import { BACKUP_PROMPTS, BIBLE_PROMPTS } from "../data/prompts";
 import {
   applyHostOverride,
   computeTeamStandings,
@@ -13,17 +13,43 @@ import {
 import type { RoundSubmission, Team } from "../types/game";
 
 describe("scoring engine", () => {
-  it("normalizes articles, punctuation, and ordinal numbers", () => {
-    expect(normalizeAnswer("The Book of First Samuel!")).toBe("1 samuel");
+  it("normalizes articles, ampersands, punctuation, and ordinal numbers without stripping content words", () => {
+    expect(normalizeAnswer("The Good Shepherd!")).toBe("good shepherd");
+    expect(normalizeAnswer("Alpha & Omega")).toBe("alpha and omega");
+    expect(normalizeAnswer("King")).toBe("king");
+    expect(normalizeAnswer("King of Kings")).toBe("king of kings");
     expect(normalizeAnswer("2nd Chronicles")).toBe("2 chronicles");
-    expect(normalizeAnswer("King Nebuchadnezzar")).toBe("nebuchadnezzar");
   });
 
-  it("matches exact answers and assigns accurate rarity points and depth", () => {
-    const otPrompt = BIBLE_PROMPTS[0]!;
+  it("matches every canonical answer across all 7 active prompts and backup prompt to its exact tier", () => {
+    expect(BIBLE_PROMPTS).toHaveLength(7);
+    expect(BACKUP_PROMPTS).toHaveLength(1);
+
+    for (const prompt of [...BIBLE_PROMPTS, ...BACKUP_PROMPTS]) {
+      for (const ans of prompt.answers) {
+        const res = evaluateSubmission({
+          prompt,
+          rawInput: ans.canonical,
+          teamId: "t1",
+          allowCorrections: false,
+        });
+        expect(
+          res.matchedAnswer,
+          `Prompt ${prompt.id} failed to match "${ans.canonical}"`
+        ).toBe(ans.canonical);
+        expect(
+          res.tier,
+          `Prompt ${prompt.id} wrong tier for "${ans.canonical}"`
+        ).toBe(ans.tier);
+      }
+    }
+  });
+
+  it("matches exact answers and aliases and assigns accurate rarity points and depth", () => {
+    const q1 = BIBLE_PROMPTS[0]!;
     const common = evaluateSubmission({
-      prompt: otPrompt,
-      rawInput: "Genesis",
+      prompt: q1,
+      rawInput: "Wisdom",
       teamId: "t1",
       allowCorrections: true,
     });
@@ -33,51 +59,53 @@ describe("scoring engine", () => {
     expect(common.wasCorrected).toBe(false);
 
     const krillion = evaluateSubmission({
-      prompt: otPrompt,
-      rawInput: "Zephaniah",
+      prompt: q1,
+      rawInput: "craftsmanship",
       teamId: "t1",
       allowCorrections: true,
     });
+    expect(krillion.matchedAnswer).toBe("Skillfulness");
     expect(krillion.tier).toBe("krillion");
     expect(krillion.points).toBe(100);
     expect(krillion.depthMeters).toBe(1000);
+
+    const q3 = BIBLE_PROMPTS[2]!;
+    const moth = evaluateSubmission({
+      prompt: q3,
+      rawInput: "Moth",
+      teamId: "t1",
+      allowCorrections: true,
+    });
+    expect(moth.tier).toBe("krillion");
+    expect(moth.points).toBe(100);
   });
 
   it("forgives phonetic and multi-character Bible spelling typos when answer corrections are enabled", () => {
-    const kingPrompt = BIBLE_PROMPTS[6]!;
+    const q1 = BIBLE_PROMPTS[0]!;
     const corrected = evaluateSubmission({
-      prompt: kingPrompt,
-      rawInput: "Nebukadnezar",
+      prompt: q1,
+      rawInput: "Riteousness",
       teamId: "t1",
       allowCorrections: true,
     });
-    expect(corrected.matchedAnswer).toBe("Nebuchadnezzar");
-    expect(corrected.tier).toBe("schooler");
+    expect(corrected.matchedAnswer).toBe("Righteousness");
+    expect(corrected.tier).toBe("plankton");
     expect(corrected.wasCorrected).toBe(true);
 
-    const otPrompt = BIBLE_PROMPTS[0]!;
-    const zeph = evaluateSubmission({
-      prompt: otPrompt,
-      rawInput: "Zefaniah",
+    const q7 = BIBLE_PROMPTS[6]!;
+    const zam = evaluateSubmission({
+      prompt: q7,
+      rawInput: "Zamzumim",
       teamId: "t1",
       allowCorrections: true,
     });
-    expect(zeph.matchedAnswer).toBe("Zephaniah");
-    expect(zeph.tier).toBe("krillion");
-    expect(zeph.wasCorrected).toBe(true);
-
-    const melch = evaluateSubmission({
-      prompt: kingPrompt,
-      rawInput: "Melkizedek",
-      teamId: "t1",
-      allowCorrections: true,
-    });
-    expect(melch.matchedAnswer).toBe("Melchizedek");
-    expect(melch.wasCorrected).toBe(true);
+    expect(zam.matchedAnswer).toBe("Zamzummim");
+    expect(zam.tier).toBe("krillion");
+    expect(zam.wasCorrected).toBe(true);
 
     const strict = evaluateSubmission({
-      prompt: kingPrompt,
-      rawInput: "Nebukadnezar",
+      prompt: q7,
+      rawInput: "Zamzumim",
       teamId: "t1",
       allowCorrections: false,
     });
@@ -85,20 +113,21 @@ describe("scoring engine", () => {
     expect(strict.points).toBe(0);
   });
 
-  it("explains when a New Testament book like Philemon is entered on the Old Testament prompt", () => {
-    const otPrompt = BIBLE_PROMPTS[0]!;
+  it("provides near-miss suggestions on rejected entries", () => {
+    const q1 = BIBLE_PROMPTS[0]!;
     const feedback = getRejectionFeedback({
-      prompt: otPrompt,
-      rawInput: "Philemon",
+      prompt: q1,
+      rawInput: "skilf",
     });
-    expect(feedback.message).toContain("New Testament");
+    expect(feedback.message).toContain("didn’t land");
+    expect(feedback.suggestion).toBe("Skillfulness");
   });
 
   it("supports host judge tier overrides", () => {
-    const womenPrompt = BIBLE_PROMPTS[2]!;
+    const q1 = BIBLE_PROMPTS[0]!;
     const initial = evaluateSubmission({
-      prompt: womenPrompt,
-      rawInput: "Achsah",
+      prompt: q1,
+      rawInput: "Hospitality",
       teamId: "t1",
       allowCorrections: true,
     });
@@ -111,7 +140,7 @@ describe("scoring engine", () => {
     expect(overridden.tier).toBe("krillion");
     expect(overridden.points).toBe(100);
     expect(overridden.depthMeters).toBe(1000);
-    expect(overridden.matchedAnswer).toBe("Achsah");
+    expect(overridden.matchedAnswer).toBe("Hospitality");
     expect(overridden.wasHostOverride).toBe(true);
   });
 
@@ -125,19 +154,19 @@ describe("scoring engine", () => {
     const submissions: Record<string, RoundSubmission> = {
       [submissionKey(p0.id, "a")]: evaluateSubmission({
         prompt: p0,
-        rawInput: "Zephaniah",
+        rawInput: "Skillfulness",
         teamId: "a",
         allowCorrections: true,
       }),
       [submissionKey(p0.id, "b")]: evaluateSubmission({
         prompt: p0,
-        rawInput: "Haggai",
+        rawInput: "Animal care",
         teamId: "b",
         allowCorrections: true,
       }),
       [submissionKey(p0.id, "c")]: evaluateSubmission({
         prompt: p0,
-        rawInput: "Zephaniah",
+        rawInput: "Skillfulness",
         teamId: "c",
         allowCorrections: true,
       }),
