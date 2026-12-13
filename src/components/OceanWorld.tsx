@@ -5,7 +5,6 @@ import { KrillSprite } from "./PixelSprites";
 
 export type MascotMode =
   | "intro"
-  | "descending"
   | "answering"
   | "sinking"
   | "reveal"
@@ -1004,7 +1003,7 @@ export function OceanWorld({
             tx = Math.min(width - 64, width * 0.75);
             ty = Math.min(height - 230, surfaceY + 78);
             trot = 0;
-          } else if (mode === "descending" || mode === "answering") {
+          } else if (mode === "answering") {
             tx = Math.max(46, width * 0.12);
             ty = height - 164;
             trot = 0;

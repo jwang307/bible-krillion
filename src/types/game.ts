@@ -63,7 +63,6 @@ export interface GameSettings {
 
 export type GamePhase =
   | { readonly kind: "intro" }
-  | { readonly kind: "descending"; readonly promptIndex: number }
   | {
       readonly kind: "answering";
       readonly promptIndex: number;

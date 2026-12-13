@@ -66,7 +66,6 @@ export function App() {
   );
 
   const currentPromptIndex =
-    phase.kind === "descending" ||
     phase.kind === "answering" ||
     phase.kind === "sinking" ||
     phase.kind === "reveal" ||
@@ -335,30 +334,26 @@ export function App() {
   }
 
   // Game Flow Transitions
+  function startPrompt(promptIndex: number) {
+    const firstTeam = teams[0];
+    if (!firstTeam) return;
+    setRejection(null);
+    setSecondsLeft(settings.timerSeconds);
+    setTimerPaused(false);
+    synth.playDescend();
+    setPhase({
+      kind: "answering",
+      promptIndex,
+      activeTeamId: firstTeam.id,
+    });
+  }
+
   function handleBeginDescent() {
     if (teams.length === 0) return;
     setSubmissions({});
     setTeams((prev) => prev.map((t) => ({ ...t, bonusPoints: 0 })));
-    setSecondsLeft(settings.timerSeconds);
-    setTimerPaused(false);
-    synth.playDescend();
-    setPhase({ kind: "descending", promptIndex: 0 });
+    startPrompt(0);
   }
-
-  const handleFinishDescending = useCallback(() => {
-    setPhase((prev) => {
-      if (prev.kind !== "descending") return prev;
-      const firstTeam = teams[0];
-      if (!firstTeam) return { kind: "intro" };
-      setSecondsLeft(settings.timerSeconds);
-      setTimerPaused(false);
-      return {
-        kind: "answering",
-        promptIndex: prev.promptIndex,
-        activeTeamId: firstTeam.id,
-      };
-    });
-  }, [teams, settings.timerSeconds]);
 
   function handleSelectTeam(teamId: string) {
     if (phase.kind !== "answering") return;
@@ -422,8 +417,7 @@ export function App() {
 
       // Solo flow: advance straight to next prompt or summary
       if (phase.promptIndex + 1 < prompts.length) {
-        synth.playDescend();
-        setPhase({ kind: "descending", promptIndex: phase.promptIndex + 1 });
+        startPrompt(phase.promptIndex + 1);
       } else {
         synth.playDescend();
         setPhase({ kind: "done" });
@@ -433,8 +427,7 @@ export function App() {
 
     if (phase.kind === "round_recap") {
       if (phase.promptIndex + 1 < prompts.length) {
-        synth.playDescend();
-        setPhase({ kind: "descending", promptIndex: phase.promptIndex + 1 });
+        startPrompt(phase.promptIndex + 1);
       } else {
         synth.playDescend();
         setPhase({ kind: "done" });
@@ -570,9 +563,8 @@ export function App() {
         />
       )}
 
-      {(phase.kind === "descending" || phase.kind === "answering") && (
+      {phase.kind === "answering" && (
         <ActiveRound
-          mode={phase.kind}
           prompt={currentPrompt}
           promptIndex={phase.promptIndex}
           totalPrompts={prompts.length}
@@ -584,7 +576,6 @@ export function App() {
           timerPaused={timerPaused}
           rejection={rejection}
           onClearRejection={() => setRejection(null)}
-          onSkipDescending={handleFinishDescending}
           onTogglePause={() => setTimerPaused((p) => !p)}
           onResetTimer={() => {
             setSecondsLeft(settings.timerSeconds);

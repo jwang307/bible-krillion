@@ -9,7 +9,6 @@ export interface RejectionState {
 }
 
 interface ActiveRoundProps {
-  mode: "descending" | "answering";
   prompt: GamePrompt;
   promptIndex: number;
   totalPrompts: number;
@@ -21,14 +20,12 @@ interface ActiveRoundProps {
   timerPaused: boolean;
   rejection: RejectionState | null;
   onClearRejection: () => void;
-  onSkipDescending: () => void;
   onTogglePause: () => void;
   onResetTimer: () => void;
   onSubmitAnswer: (rawInput: string, options?: { force?: boolean }) => void;
 }
 
 export function ActiveRound({
-  mode,
   prompt,
   promptIndex,
   totalPrompts,
@@ -40,37 +37,18 @@ export function ActiveRound({
   timerPaused,
   rejection,
   onClearRejection,
-  onSkipDescending,
   onTogglePause,
   onResetTimer,
   onSubmitAnswer,
 }: ActiveRoundProps) {
   const [input, setInput] = useState("");
-  const [countdown, setCountdown] = useState(2);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Reset input whenever active team or prompt changes
+  // Reset input and focus whenever active team or prompt changes
   useEffect(() => {
     setInput("");
-    if (mode === "answering") {
-      inputRef.current?.focus();
-    }
-  }, [activeTeam.id, prompt.id, mode]);
-
-  // Brief 2-second descending countdown pill
-  useEffect(() => {
-    if (mode !== "descending") {
-      setCountdown(2);
-      return;
-    }
-    setCountdown(2);
-    const t1 = window.setTimeout(() => setCountdown(1), 650);
-    const t2 = window.setTimeout(() => onSkipDescending(), 1300);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, [mode, promptIndex, onSkipDescending]);
+    inputRef.current?.focus();
+  }, [activeTeam.id, prompt.id]);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -86,44 +64,6 @@ export function ActiveRound({
   const fusePct = isTimed
     ? Math.max(0, Math.min(100, (secondsLeft / timerSeconds) * 100))
     : 100;
-
-  if (mode === "descending") {
-    return (
-      <main
-        style={{
-          position: "relative",
-          zIndex: 15,
-          minHeight: "calc(100vh - 150px)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "24px 16px",
-        }}
-      >
-        <button
-          type="button"
-          onClick={onSkipDescending}
-          className="ds-px-sm anim-reveal"
-          style={{
-            background: "rgba(11, 21, 38, 0.92)",
-            border: "2px solid var(--color-lumen-cyan)",
-            padding: "16px 28px",
-            fontSize: "24px",
-            letterSpacing: "0.14em",
-            color: "var(--color-foam)",
-            cursor: "pointer",
-            boxShadow: "0 0 24px rgba(77, 227, 255, 0.28)",
-          }}
-        >
-          <span style={{ color: "var(--color-lumen-cyan)" }}>descending</span> ·{" "}
-          {isTimed
-            ? `the clock starts in ${countdown}`
-            : `prompt ${promptIndex + 1} incoming`}
-        </button>
-      </main>
-    );
-  }
 
   return (
     <>
