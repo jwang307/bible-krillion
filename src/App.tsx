@@ -7,6 +7,10 @@ import { RevealView } from "./components/RevealView";
 import { SettingsModal } from "./components/SettingsModal";
 import { SinkingView } from "./components/SinkingView";
 import { SummaryScreen } from "./components/SummaryScreen";
+import {
+  TierShufflerModal,
+  tierOverrideKey,
+} from "./components/TierShufflerModal";
 import { TopHud } from "./components/TopHud";
 import { BIBLE_PROMPTS } from "./data/prompts";
 import {
@@ -24,8 +28,36 @@ import type {
   GameSettings,
   RarityTier,
   RoundSubmission,
+  ScoredTier,
   Team,
 } from "./types/game";
+
+const TIER_OVERRIDES_STORAGE_KEY = "bible-krillion-tier-overrides-v1";
+
+function loadTierOverrides(): Record<string, ScoredTier> {
+  try {
+    const raw = window.localStorage.getItem(TIER_OVERRIDES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return {};
+    const validTiers = new Set<string>([
+      "plankton",
+      "schooler",
+      "rare",
+      "deep_cut",
+      "krillion",
+    ]);
+    const clean: Record<string, ScoredTier> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === "string" && validTiers.has(v)) {
+        clean[k] = v as ScoredTier;
+      }
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
 
 const INITIAL_TEAMS: readonly Team[] = [
   { id: "team-1", name: "Team Jonah", color: TEAM_PALETTE[0]!, bonusPoints: 0 },
@@ -47,6 +79,10 @@ export function App() {
   const [secondsLeft, setSecondsLeft] = useState<number>(INITIAL_SETTINGS.timerSeconds);
   const [timerPaused, setTimerPaused] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
+  const [shufflerOpen, setShufflerOpen] = useState<boolean>(false);
+  const [tierOverrides, setTierOverrides] = useState<Record<string, ScoredTier>>(
+    () => loadTierOverrides()
+  );
   const [rejection, setRejection] = useState<RejectionState | null>(null);
   const [sinkingLivePoints, setSinkingLivePoints] = useState<number>(0);
   const [scoreSlam, setScoreSlam] = useState<{ nonce: number; gold: boolean }>({
@@ -54,7 +90,47 @@ export function App() {
     gold: false,
   });
 
-  const prompts = BIBLE_PROMPTS;
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        TIER_OVERRIDES_STORAGE_KEY,
+        JSON.stringify(tierOverrides)
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [tierOverrides]);
+
+  const prompts = useMemo(
+    () =>
+      BIBLE_PROMPTS.map((prompt) => ({
+        ...prompt,
+        answers: prompt.answers.map((ans) => {
+          const override = tierOverrides[tierOverrideKey(prompt.id, ans.canonical)];
+          return override ? { ...ans, tier: override } : ans;
+        }),
+      })),
+    [tierOverrides]
+  );
+
+  function handleChangeAnswerTier(
+    promptId: string,
+    canonical: string,
+    tier: ScoredTier
+  ) {
+    const basePrompt = BIBLE_PROMPTS.find((p) => p.id === promptId);
+    const baseAns = basePrompt?.answers.find((a) => a.canonical === canonical);
+    const key = tierOverrideKey(promptId, canonical);
+    setTierOverrides((prev) => {
+      const next = { ...prev };
+      if (baseAns && baseAns.tier === tier) {
+        delete next[key];
+      } else {
+        next[key] = tier;
+      }
+      return next;
+    });
+  }
 
   useEffect(() => {
     synth.setEnabled(settings.soundEnabled);
@@ -640,8 +716,19 @@ export function App() {
           onRenameTeam={handleRenameTeam}
           onCycleTeamColor={handleCycleTeamColor}
           onAdjustBonus={handleAdjustBonus}
+          onOpenTierShuffler={() => setShufflerOpen(true)}
           onResetGame={handleReturnToSurface}
           onClose={() => setSettingsOpen(false)}
+        />
+      )}
+
+      {shufflerOpen && (
+        <TierShufflerModal
+          basePrompts={BIBLE_PROMPTS}
+          overrides={tierOverrides}
+          onChangeTier={handleChangeAnswerTier}
+          onResetAll={() => setTierOverrides({})}
+          onClose={() => setShufflerOpen(false)}
         />
       )}
     </div>

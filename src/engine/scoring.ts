@@ -270,6 +270,15 @@ function getCandidateStrings(answer: PromptAnswer): string[] {
   return list;
 }
 
+const Q7_CITY_NEAR_MISSES: Readonly<Record<string, string>> = {
+  corinth: "Corinthians",
+  ephesus: "Ephesians",
+  sidon: "Sidonians",
+  tyre: "Tyrians",
+  cyrene: "Cyrenians",
+  gibeon: "Gibeonites",
+};
+
 export interface RejectionFeedback {
   readonly message: string;
   readonly suggestion: string | null;
@@ -300,11 +309,20 @@ export function getRejectionFeedback(params: {
     }
   }
 
-  // Look for a close "Did you mean?" candidate (prefix or looser fuzzy match)
+  // Q7 city-only near-misses -> prompt with "Did you mean <People Group>?"
+  if (prompt.id === "q7" && normalized && normalized in Q7_CITY_NEAR_MISSES) {
+    const peopleGroup = Q7_CITY_NEAR_MISSES[normalized]!;
+    return {
+      message: `“${trimmed}” is a city — try the people group!`,
+      suggestion: peopleGroup,
+    };
+  }
+
+  // Look for a close "Did you mean?" candidate (prefix or tight typo match)
   let bestSuggestion: string | null = null;
   let bestScore = Number.POSITIVE_INFINITY;
 
-  if (normalized.length >= 3) {
+  if (normalized.length >= 4) {
     const inputPhon = phoneticKey(normalized);
     for (const answer of prompt.answers) {
       for (const candidate of getCandidateStrings(answer)) {
@@ -312,11 +330,10 @@ export function getRejectionFeedback(params: {
         if (!normCand) continue;
 
         const candPhon = phoneticKey(normCand);
-        // Strong prefix match (exact or phonetic, e.g. "nebuch" -> "Nebuchadnezzar", "skilf" -> "Skillfulness")
+        // Strong prefix match (exact or phonetic, e.g. "skilf" -> "Skillfulness", "corinth" -> "Corinthians")
         if (
-          normalized.length >= 4 &&
-          (normCand.startsWith(normalized) ||
-            (inputPhon.length >= 4 && candPhon.startsWith(inputPhon)))
+          normCand.startsWith(normalized) ||
+          (inputPhon.length >= 4 && candPhon.startsWith(inputPhon))
         ) {
           const prefixScore = 0.5 + Math.abs(normCand.length - normalized.length) * 0.05;
           if (prefixScore < bestScore) {
@@ -326,10 +343,17 @@ export function getRejectionFeedback(params: {
           continue;
         }
 
+        const maxLen = Math.max(normalized.length, normCand.length);
+        const dist = levenshtein(normalized, normCand);
         const phonDist = levenshtein(inputPhon, candPhon);
-        const maxPhonDist = Math.max(1, Math.floor(Math.min(inputPhon.length, candPhon.length) * 0.42));
-        if (phonDist <= maxPhonDist) {
-          const score = phonDist + 1;
+
+        // Suggest 1-edit typos on 4-5 char words, or 2-edit typos on 6+ char words with matching first letter / phonetic closeness
+        const closeTypo =
+          (maxLen <= 5 && dist === 1 && normalized[0] === normCand[0]) ||
+          (maxLen >= 6 && dist <= 2 && (normalized[0] === normCand[0] || phonDist <= 1));
+
+        if (closeTypo) {
+          const score = 1 + dist + phonDist * 0.25;
           if (score < bestScore) {
             bestScore = score;
             bestSuggestion = answer.canonical;
@@ -410,8 +434,8 @@ export function evaluateSubmission(params: {
     }
   }
 
-  // Pass 2 & 3: Phonetic + generous Levenshtein typo autocorrect when Answer Corrections is enabled
-  if (allowCorrections && normalized.length >= 3) {
+  // Pass 2: Strict, safe spelling autocorrect (never auto-corrects words under 6 letters)
+  if (allowCorrections && normalized.length >= 6) {
     const inputPhon = phoneticKey(normalized);
     let bestAnswer: PromptAnswer | null = null;
     let bestRank = Number.POSITIVE_INFINITY;
@@ -419,15 +443,16 @@ export function evaluateSubmission(params: {
     for (const answer of prompt.answers) {
       for (const candidate of getCandidateStrings(answer)) {
         const normCand = normalizeAnswer(candidate);
-        if (!normCand) continue;
+        // Never fuzzy-match onto short (<=5 char) canonicals or aliases
+        if (!normCand || normCand.length < 6) continue;
 
-        const maxLen = Math.max(normalized.length, normCand.length);
+        const minLen = Math.min(normalized.length, normCand.length);
         const dist = levenshtein(normalized, normCand);
         const candPhon = phoneticKey(normCand);
         const phonDist = levenshtein(inputPhon, candPhon);
 
-        // Exact phonetic match (e.g. "Zefaniah" -> "Zephaniah", "Melkizedek" -> "Melchizedek", "Habacuc" -> "Habakkuk")
-        if (inputPhon.length >= 4 && inputPhon === candPhon) {
+        // Rule A: Exact phonetic match with <= 2 edits (e.g. "Zamzumim" -> "Zamzummim", "Riteousness" -> "Righteousness")
+        if (inputPhon.length >= 5 && inputPhon === candPhon && dist <= 2) {
           const rank = dist * 0.1;
           if (rank < bestRank) {
             bestRank = rank;
@@ -436,21 +461,21 @@ export function evaluateSubmission(params: {
           continue;
         }
 
-        // Generous edit distance scaled to word length (1 for 4-5, 2 for 6-8, 3 for 9+)
-        const maxDist = maxLen <= 4 ? 1 : maxLen <= 7 ? 2 : 3;
-        const withinRatio = dist / maxLen <= 0.36;
-        if (dist <= maxDist && withinRatio) {
-          const rank = 1 + dist + phonDist * 0.25;
-          if (rank < bestRank) {
-            bestRank = rank;
-            bestAnswer = answer;
+        // Rule B: 6-9 letter words -> strictly 1 single typo only
+        if (minLen <= 9) {
+          if (dist === 1) {
+            const rank = 1 + dist + phonDist * 0.25;
+            if (rank < bestRank) {
+              bestRank = rank;
+              bestAnswer = answer;
+            }
           }
           continue;
         }
 
-        // Near-phonetic match for tricky long Bible names (e.g. "Nebukadnazar", "Bartolomew", "Ecclesiasties")
-        if (inputPhon.length >= 6 && phonDist <= 1 && dist <= 4) {
-          const rank = 2 + phonDist + dist * 0.2;
+        // Rule C: 10+ letter words -> up to 2 typos ONLY when first letter matches or phonetic dist <= 1
+        if (dist <= 2 && (normalized[0] === normCand[0] || phonDist <= 1)) {
+          const rank = 1.5 + dist + phonDist * 0.25;
           if (rank < bestRank) {
             bestRank = rank;
             bestAnswer = answer;

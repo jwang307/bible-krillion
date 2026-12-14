@@ -113,6 +113,62 @@ describe("scoring engine", () => {
     expect(strict.points).toBe(0);
   });
 
+  it("blocks false-positive autocorrects like cheating -> Hatred or mouth -> Moth", () => {
+    const q2 = BIBLE_PROMPTS[1]!;
+    for (const wrong of ["cheating", "swearing", "cursing", "gambling", "happiness", "just", "dust"]) {
+      const res = evaluateSubmission({
+        prompt: q2,
+        rawInput: wrong,
+        teamId: "t1",
+        allowCorrections: true,
+      });
+      expect(res.tier, `"${wrong}" should not auto-correct on Q2`).toBe("miss");
+    }
+
+    const q3 = BIBLE_PROMPTS[2]!;
+    for (const wrong of ["mouth", "math", "myth", "both", "lamp", "wine", "peter", "water"]) {
+      const res = evaluateSubmission({
+        prompt: q3,
+        rawInput: wrong,
+        teamId: "t1",
+        allowCorrections: true,
+      });
+      expect(res.tier, `"${wrong}" should not auto-correct on Q3`).toBe("miss");
+    }
+
+    const q5 = BIBLE_PROMPTS[4]!;
+    const saul = evaluateSubmission({
+      prompt: q5,
+      rawInput: "Saul",
+      teamId: "t1",
+      allowCorrections: true,
+    });
+    expect(saul.matchedAnswer).toBe("King Saul");
+    expect(saul.tier).toBe("rare");
+  });
+
+  it("prompts with Did you mean for Q7 city names instead of auto-accepting", () => {
+    const q7 = BIBLE_PROMPTS[6]!;
+    for (const [city, people] of [
+      ["Corinth", "Corinthians"],
+      ["Ephesus", "Ephesians"],
+      ["Sidon", "Sidonians"],
+      ["Tyre", "Tyrians"],
+      ["Cyrene", "Cyrenians"],
+      ["Gibeon", "Gibeonites"],
+    ] as const) {
+      const res = evaluateSubmission({
+        prompt: q7,
+        rawInput: city,
+        teamId: "t1",
+        allowCorrections: true,
+      });
+      expect(res.tier, `${city} should not auto-accept on Q7`).toBe("miss");
+      const fb = getRejectionFeedback({ prompt: q7, rawInput: city });
+      expect(fb.suggestion).toBe(people);
+    }
+  });
+
   it("provides near-miss suggestions on rejected entries", () => {
     const q1 = BIBLE_PROMPTS[0]!;
     const feedback = getRejectionFeedback({

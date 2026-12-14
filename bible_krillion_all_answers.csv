@@ -1,14 +1,14 @@
 Question ID,Status,Prompt,Canonical Answer,Accepted Aliases,Rarity Tier,Points,Depth (m),Approx. Bible Frequency,Key Scripture Reference,Notes / Tier Rationale
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Fear of the Lord,"reverence, awe of God",Plankton,10,100,18 verses,Prov 1:7; 9:10; 14:27,'The beginning of knowledge/wisdom'
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Honesty,"truthfulness, truth, truthful",Plankton,10,100,20+ verses,"Prov 12:17, 22; 16:13",Major speech & business ethics theme
-Q1,Active,Name a virtue or positive trait praised in Proverbs,Kindness,"compassion, mercy, lovingkindness",Plankton,10,100,15+ verses,Prov 3:3; 11:17; 14:31; 19:22,Frequently praised toward the poor and neighbor
-Q1,Active,Name a virtue or positive trait praised in Proverbs,Knowledge,knowing,Plankton,10,100,40+ verses,Prov 1:7; 2:6; 18:15,"Core opening triad (wisdom, understanding, knowledge)"
+Q1,Active,Name a virtue or positive trait praised in Proverbs,Kindness,lovingkindness,Plankton,10,100,15+ verses,Prov 3:3; 11:17; 14:31; 19:22,Frequently praised toward the poor and neighbor
+Q1,Active,Name a virtue or positive trait praised in Proverbs,Knowledge,,Plankton,10,100,40+ verses,Prov 1:7; 2:6; 18:15,"Core opening triad (wisdom, understanding, knowledge)"
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Love,"steadfast love, charity",Plankton,10,100,15+ verses,Prov 10:12; 15:17; 17:17,Covers offenses and defines true friendship
-Q1,Active,Name a virtue or positive trait praised in Proverbs,Righteousness,"righteous, goodness",Plankton,10,100,70+ verses,Prov 10:2; 11:4; 14:34,Primary moral contrast to the wicked
+Q1,Active,Name a virtue or positive trait praised in Proverbs,Righteousness,righteous,Plankton,10,100,70+ verses,Prov 10:2; 11:4; 14:34,Primary moral contrast to the wicked
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Understanding,"insight, comprehension",Plankton,10,100,50+ verses,Prov 2:2; 3:5; 4:7,Paired constantly with wisdom
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Wisdom,"wise, sagacity",Plankton,10,100,100+ verses,Prov 1:2; 3:13; 4:7; 8:11,The defining theme of the entire book
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Diligence,"hard work, industriousness, diligent",Schooler,30,300,12 verses,Prov 10:4; 12:24; 13:4; 21:5,Classic ant & work-ethic theme
-Q1,Active,Name a virtue or positive trait praised in Proverbs,Discipline,"instruction, correction, self-discipline",Schooler,30,300,30+ verses,Prov 1:2; 10:17; 12:1; 15:32,Core Hebrew term musar throughout Proverbs
+Q1,Active,Name a virtue or positive trait praised in Proverbs,Discipline,self-discipline,Schooler,30,300,30+ verses,Prov 1:2; 10:17; 12:1; 15:32,Core Hebrew term musar throughout Proverbs
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Discretion,"good sense, sound judgment",Schooler,30,300,10 verses,Prov 1:4; 2:11; 3:21; 11:22,Guards the wise person's path
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Faithfulness,"loyalty, steadfastness, loyal",Schooler,30,300,12 verses,"Prov 3:3; 14:22; 20:6, 28; 28:20",Paired with steadfast love around the neck
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Generosity,"generous, giving, liberality",Schooler,30,300,10 verses,Prov 11:24-25; 19:17; 22:9; 28:27,Blessing the poor lends to the Lord
@@ -28,8 +28,8 @@ Q1,Active,Name a virtue or positive trait praised in Proverbs,Courage,"boldness,
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Discernment,"discerning, perceptiveness",Rare,60,600,15+ verses,Prov 2:3; 14:33; 15:14; 17:24,Often overlooked in favor of wisdom/understanding
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Equity,"impartiality, evenhandedness",Rare,60,600,5 verses,Prov 1:3; 2:9; 18:5; 24:23,Specifically praised in Prov 1:3 & 2:9
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Forgiveness,"overlooking an offense, covering transgression",Rare,60,600,4 verses,Prov 10:12; 17:9; 19:11,'It is his glory to overlook an offense'
-Q1,Active,Name a virtue or positive trait praised in Proverbs,Frugality,"thrift, saving, stewardship",Rare,60,600,6 verses,Prov 6:6-8; 13:11; 21:20; 27:23,Gathering little by little & storing in summer
-Q1,Active,Name a virtue or positive trait praised in Proverbs,Graciousness,"gracious speech, grace",Rare,60,600,6 verses,Prov 11:16; 16:24; 22:11,Gracious words are like a honeycomb
+Q1,Active,Name a virtue or positive trait praised in Proverbs,Frugality,"thrift, stewardship",Rare,60,600,6 verses,Prov 6:6-8; 13:11; 21:20; 27:23,Gathering little by little & storing in summer
+Q1,Active,Name a virtue or positive trait praised in Proverbs,Graciousness,gracious speech,Rare,60,600,6 verses,Prov 11:16; 16:24; 22:11,Gracious words are like a honeycomb
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Purity,"purity of heart, cleanliness",Rare,60,600,6 verses,Prov 15:26; 20:9; 21:8; 22:11,Loving purity of heart wins a king's friendship
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Tact,"fitting words, timely word, apt answer",Rare,60,600,3 verses,Prov 15:23; 25:11,'A word fitly spoken is like apples of gold'
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Teachability,"listening to advice, accepting rebuke",Rare,60,600,12 verses,Prov 9:9; 12:15; 13:10; 15:31; 19:20,Listening to counsel makes one wiser
@@ -43,7 +43,7 @@ Q1,Active,Name a virtue or positive trait praised in Proverbs,Silence,"restraint
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Sobriety,"temperance, avoiding strong drink",Deep Cut,85,850,4 verses,Prov 20:1; 23:20-21; 31:4-5,Especially King Lemuel's mother's counsel
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Vigilance,"alertness, keeping watch",Deep Cut,85,850,3 verses,Prov 4:23; 8:34; 27:23,'Know well the condition of your flocks'
 Q1,Active,Name a virtue or positive trait praised in Proverbs,Skillfulness,"craftsmanship, mastery, excellence in work",One in a Krillion,100,1000,1 verse,Prov 22:29,"ONE IN A KRILLION: Mentioned once in Prov 22:29 ('Do you see a man skillful in his work? He will stand before kings')—iconic, crisp, and genuinely discoverable."
-Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Adultery,"adulterer, unfaithfulness",Plankton,10,100,10+ verses,Rom 13:9; 1 Cor 6:9; Heb 13:4,Immediate surface-level pick
+Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Adultery,adulterer,Plankton,10,100,10+ verses,Rom 13:9; 1 Cor 6:9; Heb 13:4,Immediate surface-level pick
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Anger,"wrath, rage, fury",Plankton,10,100,20+ verses,Gal 5:20; Eph 4:31; Col 3:8,Frequent in Pauline household/vice lists
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Drunkenness,"drunkard, heavy drinking",Plankton,10,100,10+ verses,Rom 13:13; 1 Cor 6:10; Eph 5:18,High frequency & immediate top-of-mind sin
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Envy,begrudging,Plankton,10,100,15+ verses,Rom 1:29; Gal 5:21; 1 Pet 2:1,Top-tier deadly sin
@@ -52,7 +52,7 @@ Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epis
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Jealousy,jealous,Plankton,10,100,10+ verses,Rom 13:13; 1 Cor 3:3; Gal 5:20,Very common pick alongside envy
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Lust,"sexual immorality, fornication, porneia",Plankton,10,100,35+ verses,1 Cor 6:18; Gal 5:19; Col 3:5,Most frequent vice category in Paul
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Lying,"falsehood, liar, dishonesty",Plankton,10,100,20+ verses,Eph 4:25; Col 3:9; 1 Tim 1:10,Core ethical prohibition across epistles
-Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Murder,"homicide, killing, murderer",Plankton,10,100,10+ verses,Rom 1:29; 1 Tim 1:9; 1 Pet 4:15,Universal top-of-mind sin
+Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Murder,"homicide, murderer",Plankton,10,100,10+ verses,Rom 1:29; 1 Tim 1:9; 1 Pet 4:15,Universal top-of-mind sin
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Pride,"arrogance, haughtiness, boastfulness",Plankton,10,100,20+ verses,Rom 1:30; 1 Tim 3:6; Jas 4:6,Classic first-thought vice
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Stealing,"theft, thief, robbery",Plankton,10,100,10+ verses,1 Cor 6:10; Eph 4:28; 1 Pet 4:15,Obvious Ten Commandments carry-over
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Bitterness,bitter resentment,Schooler,30,300,4-6 verses,Rom 3:14; Eph 4:31; Heb 12:15,Classic Ephesians 4 / Hebrews 12 warning
@@ -62,10 +62,10 @@ Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epis
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Disobedience to parents,rebellious to parents,Schooler,30,300,2 verses,Rom 1:30; 2 Tim 3:2,Memorable entry in both Rom 1 and 2 Tim 3
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Factions,"dissension, divisiveness, schism",Schooler,30,300,10+ verses,1 Cor 11:19; Gal 5:20; Titus 3:10,Core church-unity vice in Paul
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Gossip,"rumormongering, talebearing",Schooler,30,300,4-6 verses,Rom 1:29; 2 Cor 12:20; 1 Tim 5:13,Well-known speech sin in Paul
-Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Hatred,"enmity, hating",Schooler,30,300,10+ verses,Gal 5:20; Titus 3:3; 1 Jn 3:15,Prominent in Galatians & 1 John
+Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Hatred,"enmity, hate",Schooler,30,300,10+ verses,Gal 5:20; Titus 3:3; 1 Jn 3:15,Prominent in Galatians & 1 John
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Hypocrisy,"hypocrite, insincerity",Schooler,30,300,6-8 verses,Gal 2:13; 1 Tim 4:2; 1 Pet 2:1,"Well known, especially in 1 Peter & Galatians"
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Laziness,"idleness, sloth",Schooler,30,300,4-6 verses,2 Thess 3:11; 1 Tim 5:13; Titus 1:12,Memorable 2 Thessalonians warning
-Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Malice,"ill will, wickedness",Schooler,30,300,12+ verses,Rom 1:29; Eph 4:31; Col 3:8,Recurring term in Paul & Peter
+Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Malice,ill will,Schooler,30,300,12+ verses,Rom 1:29; Eph 4:31; Col 3:8,Recurring term in Paul & Peter
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Quarreling,"strife, discord, brawling",Schooler,30,300,15+ verses,Rom 13:13; Gal 5:20; 2 Tim 2:24,Major theme across Corinthian & Pastoral letters
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Selfish ambition,"rivalry, selfishness",Schooler,30,300,8-10 verses,Gal 5:20; Phil 2:3; Jas 3:14,Paired with envy in James 3 & Galatians 5
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Slander,"defamation, malicious talk, evil speaking",Schooler,30,300,15+ verses,Rom 1:30; Eph 4:31; 1 Pet 2:1,Textbook Pauline vice-list staple
@@ -75,7 +75,7 @@ Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epis
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Brutality,"cruelty, savagery, fierce",Rare,60,600,1-2 verses,2 Tim 3:3,Appears in the 2 Tim 3 last-days list
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Conceit,"puffed up, self-conceit",Rare,60,600,5-6 verses,Gal 5:26; Phil 2:3; 1 Tim 3:6; 2 Tim 3:4,Distinct Greek term (kenodoxia / typhoo)
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Covenant-breaking,"faithlessness, untrustworthiness",Rare,60,600,2 verses,Rom 1:31; 2 Tim 3:3,Greek asynthetos / aspondos
-Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Dishonest gain,"sordid gain, shameful gain, bribery",Rare,60,600,4-5 verses,"1 Tim 3:8; Titus 1:7, 11; 1 Pet 5:2",Specific leadership disqualification
+Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Dishonest gain,"sordid gain, shameful gain",Rare,60,600,4-5 verses,"1 Tim 3:8; Titus 1:7, 11; 1 Pet 5:2",Specific leadership disqualification
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Flattery,flattering speech,Rare,60,600,2 verses,1 Thess 2:5; Jude 16,Paul denies using it; Jude condemns it
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Gluttony,glutton,Rare,60,600,1 verse,Titus 1:12,Surprisingly only mentioned once in the NT Epistles
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Grumbling,"complaining, murmuring",Rare,60,600,4-5 verses,1 Cor 10:10; Phil 2:14; 1 Pet 4:9; Jude 16,Specific speech/attitude sin across 4 epistles
@@ -87,7 +87,7 @@ Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epis
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Sorcery,"witchcraft, pharmakeia",Rare,60,600,1 verse,Gal 5:20,"Rare in Epistles (Gal 5:20), though also in Rev"
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Stubbornness,"hard-heartedness, obstinacy",Rare,60,600,3-4 verses,"Rom 2:5; Heb 3:8, 15",Called out in Romans 2 & Hebrews 3
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Treachery,"betrayal, treacherous",Rare,60,600,1-2 verses,2 Tim 3:4,Explicitly listed in 2 Tim 3:4
-Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Apostasy,"falling away, rebellion",Deep Cut,85,850,2-3 verses,2 Thess 2:3; Heb 3:12; 6:6,Greek apostasia
+Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Apostasy,falling away,Deep Cut,85,850,2-3 verses,2 Thess 2:3; Heb 3:12; 6:6,Greek apostasia
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Backbiting,"whispering, secret slander",Deep Cut,85,850,2 verses,Rom 1:29; 2 Cor 12:20,Greek psithyristes ('whisperer')
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Carousing,"orgies, revelry, wild parties",Deep Cut,85,850,3 verses,Rom 13:13; Gal 5:21; 1 Pet 4:3,Greek komos; distinct from drunkenness
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Crude joking,"coarse jesting, foolish talk",Deep Cut,85,850,1 verse,Eph 5:4,Greek eutrapelia; uniquely warned against in Eph 5:4
@@ -99,7 +99,7 @@ Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epis
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Perjury,"perjurer, false oath",Deep Cut,85,850,1 verse,1 Tim 1:10,Explicitly named in 1 Tim 1:10
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Pointless controversies,"speculations, foolish disputes, wrangling",Deep Cut,85,850,5-6 verses,1 Tim 1:4; 6:4; 2 Tim 2:23; Titus 3:9,Signature Pastoral Epistle warning
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Pugnacity,"violent temper, quick-tempered, brawler",Deep Cut,85,850,2 verses,1 Tim 3:3; Titus 1:7,Greek plektes ('striker/brawler')
-Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Sensuality,"debauchery, licentiousness, shamelessness",Deep Cut,85,850,6-8 verses,Rom 13:13; Gal 5:19; Eph 4:19; Jude 4,Greek aselgeia; rarely named off the cuff
+Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Sensuality,"debauchery, licentiousness",Deep Cut,85,850,6-8 verses,Rom 13:13; Gal 5:19; Eph 4:19; Jude 4,Greek aselgeia; rarely named off the cuff
 Q2,Active,Name a sin or vice explicitly warned against in the New Testament Epistles,Kidnapping,"enslaving, slave trading, enslavers",One in a Krillion,100,1000,1 verse,1 Tim 1:10,"ONE IN A KRILLION: Greek andrapodistes appears once in the NT, explicitly condemned alongside murderers and perjurers."
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Almighty,El Shaddai,Plankton,10,100,55+ verses,Gen 17:1; Rev 1:8,"Frequent across Genesis, Job, and Revelation"
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Alpha and Omega,Alpha & Omega,Plankton,10,100,3 verses,Rev 1:8; 21:6; 22:13,"Only 3 verses, yet universally top-of-mind"
@@ -139,13 +139,13 @@ Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,The Way,Way,Schooler,30,300,1 verse,Jn 14:6,Part of the iconic Jn 14:6 triad
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,The Word,"Logos, Word of God",Schooler,30,300,5 verses,"Jn 1:1, 14; Rev 19:13",Opening of John's Gospel
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Vine,True Vine,Schooler,30,300,2 verses,"Jn 15:1, 5",Classic John 15 'I AM' metaphor
-Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Advocate,"Paraclete, Helper, Intercessor",Rare,60,600,1 verse (for Jesus),1 Jn 2:1,Specifically applied to Jesus in 1 Jn 2:1
+Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Advocate,"Paraclete, Intercessor",Rare,60,600,1 verse (for Jesus),1 Jn 2:1,Specifically applied to Jesus in 1 Jn 2:1
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Chief Shepherd,Great Shepherd,Rare,60,600,2 verses,Heb 13:20; 1 Pet 5:4,Epistle shepherd titles
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Consuming Fire,Devouring Fire,Rare,60,600,3 verses,Deut 4:24; 9:3; Heb 12:29,Vivid Sinai metaphor echoed in Hebrews
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Everlasting Father,Eternal Father,Rare,60,600,1 verse,Isa 9:6,Isaiah 9:6 title
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,First and Last,The First and the Last,Rare,60,600,6 verses,Isa 44:6; 48:12; Rev 1:17; 22:13,Isaiah title echoed in Revelation
-Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Head of the Church,Head,Rare,60,600,6 verses,Eph 1:22; 5:23; Col 1:18,Distinct Pauline ecclesial metaphor
-Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Helper,Ebenezer,Rare,60,600,10+ verses,Ps 30:10; Ps 54:4; Heb 13:6,"Common in text, rarely first to mind"
+Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Head of the Church,,Rare,60,600,6 verses,Eph 1:22; 5:23; Col 1:18,Distinct Pauline ecclesial metaphor
+Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Helper,,Rare,60,600,10+ verses,Ps 30:10; Ps 54:4; Heb 13:6,"Common in text, rarely first to mind"
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Husband,Maker is your husband,Rare,60,600,4 verses,Isa 54:5; Jer 31:32; Hos 2:16,Prophetic covenant metaphor
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,King of Kings,King of kings,Rare,60,600,3 verses,1 Tim 6:15; Rev 17:14; 19:16,Distinct royal superlative
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Lawgiver,Our Lawgiver,Rare,60,600,2 verses,Isa 33:22; Jas 4:12,Specific judicial title in Isaiah & James
@@ -156,7 +156,7 @@ Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Mediator,Mediator of a new covenant,Rare,60,600,4 verses,1 Tim 2:5; Heb 8:6; 9:15; 12:24,Key Pastoral/Hebrews title
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Mighty God,El Gibbor,Rare,60,600,2 verses,Isa 9:6; 10:21,Isaiah 9-10 title
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Passover Lamb,Our Passover,Rare,60,600,1 verse,1 Cor 5:7,Paul's explicit Paschal title
-Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Strong Tower,Tower,Rare,60,600,3 verses,2 Sam 22:51; Ps 61:3; Prov 18:10,Memorable Proverbs 18:10 metaphor
+Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Strong Tower,,Rare,60,600,3 verses,2 Sam 22:51; Ps 61:3; Prov 18:10,Memorable Proverbs 18:10 metaphor
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Stronghold,Citadel,Rare,60,600,10+ verses,Ps 9:9; Ps 27:1; Nah 1:7,Distinct from generic fortress in Psalms/Nahum
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Wonderful Counselor,Counselor,Rare,60,600,1 verse,Isa 9:6,Less immediately guessed than Prince of Peace
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Ancient of Days,The Ancient of Days,Deep Cut,85,850,3 verses,"Dan 7:9, 13, 22",Unique to Daniel 7
@@ -169,11 +169,11 @@ Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Faithful Witness,Faithful and True Witness,Deep Cut,85,850,2 verses,Rev 1:5; 3:14,Revelation Christological title
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Fountain of Living Waters,Fountain of Life,Deep Cut,85,850,3 verses,Ps 36:9; Jer 2:13; 17:13,Jeremiah's contrast to broken cisterns
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Horn of Salvation,Horn of my salvation,Deep Cut,85,850,3 verses,2 Sam 22:3; Ps 18:2; Lk 1:69,Davidic title revived by Zechariah in Luke 1
-Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Man of Sorrows,Suffering Servant,Deep Cut,85,850,1 verse,Isa 53:3,Isaiah 53 messianic designation
+Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Man of Sorrows,,Deep Cut,85,850,1 verse,Isa 53:3,Isaiah 53 messianic designation
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Mother Hen,Hen,Deep Cut,85,850,2 verses,Matt 23:37; Lk 13:34,Jesus's tender lament over Jerusalem
-Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Portion,"My Portion, Cup",Deep Cut,85,850,6 verses,Ps 16:5; 73:26; Lam 3:24,Levitical inheritance metaphor
+Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Portion,My Portion,Deep Cut,85,850,6 verses,Ps 16:5; 73:26; Lam 3:24,Levitical inheritance metaphor
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Potter,The Potter,Deep Cut,85,850,3 verses,Isa 64:8; Jer 18:6; Rom 9:21,Isaiah/Jeremiah clay metaphor
-Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Refiner,"Refiner's Fire, Fuller's Soap",Deep Cut,85,850,2 verses,Mal 3:2-3,Malachi metallurgy metaphor
+Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Refiner,Refiner's Fire,Deep Cut,85,850,2 verses,Mal 3:2-3,Malachi metallurgy metaphor
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Root of Jesse,Root of David,Deep Cut,85,850,4 verses,Isa 11:10; Rom 15:12; Rev 5:5; 22:16,Messianic lineage metaphor
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Shade,Shadow,Deep Cut,85,850,3 verses,Ps 91:1; Ps 121:5,Psalm 121:5 ('The Lord is your shade')
 Q3,Active,Name a title or metaphor explicitly used for God or Jesus in Scripture,Sun of Righteousness,Sun of righteousness,Deep Cut,85,850,1 verse,Mal 4:2,Final-chapter OT messianic image
@@ -224,7 +224,7 @@ Q4,Active,Name a person or place whose name's meaning is explicitly explained in
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Ichabod,I-kabod,Rare,60,600,2 mentions,1 Sam 4:21,'The glory has departed'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Jabez,Yabetz,Rare,60,600,3 mentions,1 Chr 4:9,'Because I bore him in pain'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Jehovah-Jireh,The Lord Will Provide,Rare,60,600,1 mention,Gen 22:14,'The Lord will provide'
-Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Mara,Naomi's chosen name,Rare,60,600,1 mention,Ruth 1:20,"'Call me Mara, for the Almighty has dealt very bitterly with me'"
+Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Mara,,Rare,60,600,1 mention,Ruth 1:20,"'Call me Mara, for the Almighty has dealt very bitterly with me'"
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Marah,Bitter waters,Rare,60,600,5 mentions,Ex 15:23,'Bitter'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Massah,Massah and Meribah,Rare,60,600,4 mentions,Ex 17:7,'Testing'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Melchizedek,King of Salem,Rare,60,600,10 mentions,Heb 7:2,'King of righteousness' (and Salem = 'peace')
@@ -234,7 +234,7 @@ Q4,Active,Name a person or place whose name's meaning is explicitly explained in
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Peleg,Peleg son of Eber,Rare,60,600,7 mentions,Gen 10:25,'For in his days the earth was divided'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Siloam,Pool of Siloam,Rare,60,600,3 mentions,Jn 9:7,'Which means Sent'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Tabitha,Dorcas,Rare,60,600,2 mentions,Acts 9:36,"'Which, translated, means Dorcas/Gazelle'"
-Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Zoar,Bela,Rare,60,600,10 mentions,Gen 19:22,'Little / small'
+Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Zoar,,Rare,60,600,10 mentions,Gen 19:22,'Little / small'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Baal-perazim,Lord of Breaking Through,Deep Cut,85,850,4 mentions,2 Sam 5:20,'The Lord has broken through my enemies before me'
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Beer-lahai-roi,Well of the Living One,Deep Cut,85,850,3 mentions,Gen 16:14,'Well of the Living One who sees me' (Hagar)
 Q4,Active,Name a person or place whose name's meaning is explicitly explained in the Bible,Beriah,Beriah son of Ephraim,Deep Cut,85,850,1 mention (explained),1 Chr 7:23,'Because disaster had befallen his house'
@@ -264,14 +264,14 @@ Q5,Active,Name an Old Testament figure explicitly named in the New Testament (ex
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Elijah,Elias,Plankton,10,100,29 mentions,Matt 17:3; Jas 5:17,Transfiguration & James 5
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Isaac,Yitzhak,Plankton,10,100,20 mentions,Matt 8:11; Gal 4:28; Heb 11:17,Patriarch triad
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Isaiah,Esaias,Plankton,10,100,22 mentions,Matt 3:3; Acts 8:28; Rom 10:16,Most-named OT prophet in NT
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Jacob,Israel (patriarch),Plankton,10,100,26 mentions,Matt 8:11; Rom 9:13; Heb 11:21,Patriarch triad
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Jacob,Israel,Plankton,10,100,26 mentions,Matt 8:11; Rom 9:13; Heb 11:21,Patriarch triad
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Jonah,Jonas,Plankton,10,100,9 mentions,Matt 12:39-41; Lk 11:29-32,Sign of Jonah
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Moses,Moshe,Plankton,10,100,80 mentions,Matt 8:4; Jn 1:17; Heb 11:23,Most mentioned OT figure in the NT
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Noah,Noe,Plankton,10,100,8 mentions,Matt 24:37; Heb 11:7; 1 Pet 3:20,Flood typology across NT
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Solomon,King Solomon,Plankton,10,100,12 mentions,Matt 6:29; 12:42; Acts 7:47,Cited by Jesus for glory & wisdom
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Aaron,Aharon,Schooler,30,300,5 mentions,Lk 1:5; Acts 7:40; Heb 5:4; 7:11; 9:4,Priesthood contrast in Hebrews
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Balaam,Balaam son of Beor,Schooler,30,300,3 mentions,2 Pet 2:15; Jude 11; Rev 2:14,Archetype of greedy false teacher
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Benjamin,Patriarch/Tribe of Benjamin,Schooler,30,300,4 mentions,Acts 13:21; Rom 11:1; Phil 3:5; Rev 7:8,Paul's own tribe
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Benjamin,Tribe of Benjamin,Schooler,30,300,4 mentions,Acts 13:21; Rom 11:1; Phil 3:5; Rev 7:8,Paul's own tribe
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Cain,Qayin,Schooler,30,300,3 mentions,Heb 11:4; 1 Jn 3:12; Jude 11,Often paired with Abel
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Enoch,Henoch,Schooler,30,300,3 mentions,Heb 11:5; Jude 14,Hebrews 11 & Jude's prophecy quote
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Eve,Chavvah,Schooler,30,300,2 mentions,2 Cor 11:3; 1 Tim 2:13,"Famous Genesis figure, 2 NT mentions"
@@ -279,8 +279,8 @@ Q5,Active,Name an Old Testament figure explicitly named in the New Testament (ex
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Job,Iyov,Schooler,30,300,1 mention,Jas 5:11,Famous 'steadfastness of Job' reference in James 5
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Joseph,Joseph son of Jacob,Schooler,30,300,10 mentions,Acts 7:9-18; Heb 11:21-22; Rev 7:8,Stephen's speech & Hebrews 11
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Joshua,Joshua son of Nun,Schooler,30,300,2 mentions,Acts 7:45; Heb 4:8,Same Greek name as Jesus (Iesous)
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Judah,Patriarch/Tribe of Judah,Schooler,30,300,6 mentions,Heb 7:14; 8:8; Rev 5:5; 7:5,Lion of Judah & Hebrews 7
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Levi,Patriarch/Tribe of Levi,Schooler,30,300,4 mentions,"Heb 7:5, 9; Rev 7:7",Tithe argument in Hebrews 7
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Judah,Tribe of Judah,Schooler,30,300,6 mentions,Heb 7:14; 8:8; Rev 5:5; 7:5,Lion of Judah & Hebrews 7
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Levi,Tribe of Levi,Schooler,30,300,4 mentions,"Heb 7:5, 9; Rev 7:7",Tithe argument in Hebrews 7
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Lot,Lot nephew of Abraham,Schooler,30,300,4 mentions,Lk 17:28-32; 2 Pet 2:7,'Remember Lot's wife' & 2 Peter 2
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Melchizedek,Melchisedec,Schooler,30,300,8 mentions,Heb 5:6; 6:20; 7:1-17,Entire argument of Hebrews 7
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Rahab,Rahab the prostitute,Schooler,30,300,2 mentions,Heb 11:31; Jas 2:25,Praised in both Hebrews 11 & James 2
@@ -289,31 +289,31 @@ Q5,Active,Name an Old Testament figure explicitly named in the New Testament (ex
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Sarah,Sara,Schooler,30,300,4 mentions,Rom 4:19; 9:9; Heb 11:11; 1 Pet 3:6,Model of faith in Rom/Heb/1 Pet
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Daniel,Daniel the prophet,Rare,60,600,1 mention,Matt 24:15,Surprisingly named only once in the entire NT
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Elisha,Eliseus,Rare,60,600,1 mention,Lk 4:27,Jesus's Nazareth synagogue sermon
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Esau,Edom,Rare,60,600,3 mentions,Rom 9:13; Heb 11:20; 12:16,Election & birthright warnings
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Esau,,Rare,60,600,3 mentions,Rom 9:13; Heb 11:20; 12:16,Election & birthright warnings
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Gideon,Gedeon,Rare,60,600,1 mention,Heb 11:32,Hall of Faith rapid-fire list
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Hagar,Agar,Rare,60,600,2 mentions,Gal 4:24-25,Paul's Mount Sinai allegory
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Hosea,Osee,Rare,60,600,1 mention,Rom 9:25,Quoted by name in Romans 9
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Jezebel,Queen Jezebel,Rare,60,600,1 mention,Rev 2:20,Single cameo in the letter to Thyatira
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Joel,Joel the prophet,Rare,60,600,1 mention,Acts 2:16,Peter's Pentecost sermon
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),King Saul,Saul son of Kish,Rare,60,600,1 mention,Acts 13:21,Paul's Pisidian Antioch sermon
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Manasseh,Patriarch/Tribe of Manasseh,Rare,60,600,1 mention,Rev 7:6,Named in Rev 7:6 (outside Matt 1 king)
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),King Saul,"Saul, Saul son of Kish",Rare,60,600,1 mention,Acts 13:21,Paul's Pisidian Antioch sermon
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Manasseh,Tribe of Manasseh,Rare,60,600,1 mention,Rev 7:6,Named in Rev 7:6 (outside Matt 1 king)
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Naaman,Naaman the Syrian,Rare,60,600,1 mention,Lk 4:27,Paired with Elisha in Luke 4
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Naphtali,Patriarch/Tribe of Naphtali,Rare,60,600,3 mentions,"Matt 4:13, 15; Rev 7:6",Paired with Zebulun in Matt 4 & Rev 7
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Naphtali,Tribe of Naphtali,Rare,60,600,3 mentions,"Matt 4:13, 15; Rev 7:6",Paired with Zebulun in Matt 4 & Rev 7
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Rachel,Rachel weeping,Rare,60,600,1 mention,Matt 2:18,Quoted from Jeremiah 31 in Matt 2
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Rebecca,Rebekah,Rare,60,600,1 mention,Rom 9:10,Only mentioned in Romans 9
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Reuben,Patriarch/Tribe of Reuben,Rare,60,600,1 mention,Rev 7:5,"Named in the 144,000 tribal list"
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Simeon,Patriarch/Tribe of Simeon,Rare,60,600,1 mention,Rev 7:7,Named in Rev 7:7 (distinct from NT Simeons)
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Zebulun,Patriarch/Tribe of Zebulun,Rare,60,600,3 mentions,"Matt 4:13, 15; Rev 7:8",Galilee prophecy & Revelation 7
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Reuben,Tribe of Reuben,Rare,60,600,1 mention,Rev 7:5,"Named in the 144,000 tribal list"
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Simeon,Tribe of Simeon,Rare,60,600,1 mention,Rev 7:7,Named in Rev 7:7 (distinct from NT Simeons)
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Zebulun,Tribe of Zebulun,Rare,60,600,3 mentions,"Matt 4:13, 15; Rev 7:8",Galilee prophecy & Revelation 7
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Zechariah son of Barachiah,Zechariah,Rare,60,600,2 mentions,Matt 23:35; Lk 11:51,OT martyr cited by Jesus
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Abiathar,High Priest Abiathar,Deep Cut,85,850,1 mention,Mk 2:26,Jesus's Sabbath showbread defense
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Abijah,Abia (priestly division),Deep Cut,85,850,1 mention,Lk 1:5,OT priest from 1 Chr 24:10 whose division Zechariah served
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Asher,Patriarch/Tribe of Asher,Deep Cut,85,850,2 mentions,Lk 2:36; Rev 7:6,Anna's tribe in Luke 2 + Rev 7
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Abijah,Abia,Deep Cut,85,850,1 mention,Lk 1:5,OT priest from 1 Chr 24:10 whose division Zechariah served
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Asher,Tribe of Asher,Deep Cut,85,850,2 mentions,Lk 2:36; Rev 7:6,Anna's tribe in Luke 2 + Rev 7
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Balak,King Balak,Deep Cut,85,850,1 mention,Rev 2:14,Named beside Balaam in letter to Pergamum
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Barak,Barak son of Abinoam,Deep Cut,85,850,1 mention,Heb 11:32,Named in Heb 11:32 (Deborah is NOT named!)
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Gad,Patriarch/Tribe of Gad,Deep Cut,85,850,1 mention,Rev 7:5,Only NT mention is Rev 7:5
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Issachar,Patriarch/Tribe of Issachar,Deep Cut,85,850,1 mention,Rev 7:7,Only NT mention is Rev 7:7
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Gad,Tribe of Gad,Deep Cut,85,850,1 mention,Rev 7:5,Only NT mention is Rev 7:5
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Issachar,Tribe of Issachar,Deep Cut,85,850,1 mention,Rev 7:7,Only NT mention is Rev 7:7
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Jephthah,Jephthae,Deep Cut,85,850,1 mention,Heb 11:32,Surprising Hall of Faith inclusion
-Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Kish,"Cis, father of King Saul",Deep Cut,85,850,1 mention,Acts 13:21,Named as Saul's father in Acts 13
+Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Kish,Cis,Deep Cut,85,850,1 mention,Acts 13:21,Named as Saul's father in Acts 13
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Korah,Core,Deep Cut,85,850,1 mention,Jude 11,"Jude's rebellion trio (Cain, Balaam, Korah)"
 Q5,Active,Name an Old Testament figure explicitly named in the New Testament (excluding Matt 1 & Luke 3 genealogies),Hamor,Emmor,One in a Krillion,100,1000,1 mention,Acts 7:16,ONE IN A KRILLION: Stephen explicitly names 'the sons of Hamor in Shechem' in Acts 7:16—a total blink-and-you-miss-it Genesis callback!
 Q6,Active,Name a city or town mentioned in the New Testament,Antioch,Syrian Antioch,Plankton,10,100,18 mentions,Acts 11:26; 13:1,Where believers were first called Christians
@@ -337,9 +337,9 @@ Q6,Active,Name a city or town mentioned in the New Testament,Caesarea,Caesarea M
 Q6,Active,Name a city or town mentioned in the New Testament,Colossae,Kolossai,Schooler,30,300,1 mention + Colossians,Col 1:2,Weighted by Epistle to the Colossians
 Q6,Active,Name a city or town mentioned in the New Testament,Derbe,Derbe,Schooler,30,300,4 mentions,"Acts 14:6, 20; 16:1; 20:4",Paired with Lystra on 1st journey
 Q6,Active,Name a city or town mentioned in the New Testament,Emmaus,Emmaous,Schooler,30,300,1 mention,Lk 24:13,Iconic resurrection road story
-Q6,Active,Name a city or town mentioned in the New Testament,Gaza,Gaza Strip,Schooler,30,300,1 mention,Acts 8:26,Philip and the Ethiopian eunuch
+Q6,Active,Name a city or town mentioned in the New Testament,Gaza,,Schooler,30,300,1 mention,Acts 8:26,Philip and the Ethiopian eunuch
 Q6,Active,Name a city or town mentioned in the New Testament,Gomorrah,Gomorra,Schooler,30,300,5 mentions,Matt 10:15; Rom 9:29; 2 Pet 2:6,Paired with Sodom
-Q6,Active,Name a city or town mentioned in the New Testament,Joppa,Jaffa,Schooler,30,300,10 mentions,Acts 9:36; 10:5,Tabitha & Peter's rooftop vision
+Q6,Active,Name a city or town mentioned in the New Testament,Joppa,,Schooler,30,300,10 mentions,Acts 9:36; 10:5,Tabitha & Peter's rooftop vision
 Q6,Active,Name a city or town mentioned in the New Testament,Laodicea,Laodikeia,Schooler,30,300,6 mentions,Col 4:16; Rev 3:14,Famous 'lukewarm' church
 Q6,Active,Name a city or town mentioned in the New Testament,Lystra,Lustra,Schooler,30,300,6 mentions,Acts 14:6; 16:1; 2 Tim 3:11,Paul mistaken for Hermes & stoned
 Q6,Active,Name a city or town mentioned in the New Testament,Nineveh,Nineve,Schooler,30,300,3 mentions,Matt 12:41; Lk 11:32,Jesus cites Nineveh's repentance
@@ -348,16 +348,16 @@ Q6,Active,Name a city or town mentioned in the New Testament,Philadelphia,Philad
 Q6,Active,Name a city or town mentioned in the New Testament,Philippi,Philippoi,Schooler,30,300,4 mentions + Philippians,Acts 16:12; Phil 1:1,Paul's first European church
 Q6,Active,Name a city or town mentioned in the New Testament,Sardis,Sardeis,Schooler,30,300,3 mentions,"Rev 1:11; 3:1, 4",One of the 7 Churches of Revelation
 Q6,Active,Name a city or town mentioned in the New Testament,Sidon,Zidon,Schooler,30,300,9 mentions,Matt 11:21; Lk 4:26; Acts 27:3,Paired with Tyre
-Q6,Active,Name a city or town mentioned in the New Testament,Smyrna,Izmir,Schooler,30,300,2 mentions,Rev 1:11; 2:8,One of the 7 Churches of Revelation
+Q6,Active,Name a city or town mentioned in the New Testament,Smyrna,,Schooler,30,300,2 mentions,Rev 1:11; 2:8,One of the 7 Churches of Revelation
 Q6,Active,Name a city or town mentioned in the New Testament,Tarsus,Tarsos,Schooler,30,300,5 mentions,Acts 9:11; 21:39; 22:3,Paul's hometown
 Q6,Active,Name a city or town mentioned in the New Testament,Thessalonica,Thessalonike,Schooler,30,300,5 mentions + 1-2 Thess,Acts 17:1; 1 Thess 1:1,Weighted by 1 & 2 Thessalonians
 Q6,Active,Name a city or town mentioned in the New Testament,Thyatira,Thuateira,Schooler,30,300,4 mentions,Acts 16:14; Rev 2:18,Lydia's hometown & 7 Churches
 Q6,Active,Name a city or town mentioned in the New Testament,Troas,Alexandria Troas,Schooler,30,300,6 mentions,Acts 16:8; 20:5; 2 Tim 4:13,Macedonian call & Eutychus
 Q6,Active,Name a city or town mentioned in the New Testament,Tyre,Tyrus,Schooler,30,300,11 mentions,Matt 11:21; Mk 7:24; Acts 21:3,Phoenician coastal city
-Q6,Active,Name a city or town mentioned in the New Testament,Alexandria,Alexandrian,Rare,60,600,4 mentions,Acts 6:9; 18:24; 27:6,Apollos's hometown
+Q6,Active,Name a city or town mentioned in the New Testament,Alexandria,,Rare,60,600,4 mentions,Acts 6:9; 18:24; 27:6,Apollos's hometown
 Q6,Active,Name a city or town mentioned in the New Testament,Arimathea,Arimathaia,Rare,60,600,4 mentions,Matt 27:57; Lk 23:51,Town of Joseph of Arimathea
 Q6,Active,Name a city or town mentioned in the New Testament,Bethphage,Bethsphage,Rare,60,600,3 mentions,Matt 21:1; Mk 11:1; Lk 19:29,Triumphal Entry staging village
-Q6,Active,Name a city or town mentioned in the New Testament,Caesarea Philippi,Banias,Rare,60,600,2 mentions,Matt 16:13; Mk 8:27,Peter's confession of Christ
+Q6,Active,Name a city or town mentioned in the New Testament,Caesarea Philippi,,Rare,60,600,2 mentions,Matt 16:13; Mk 8:27,Peter's confession of Christ
 Q6,Active,Name a city or town mentioned in the New Testament,Cenchreae,Cenchrea,Rare,60,600,2 mentions,Acts 18:18; Rom 16:1,Phoebe's church & Paul's vow
 Q6,Active,Name a city or town mentioned in the New Testament,Chorazin,Korazin,Rare,60,600,2 mentions,Matt 11:21; Lk 10:13,Rebuked alongside Bethsaida
 Q6,Active,Name a city or town mentioned in the New Testament,Cyrene,Kurene,Rare,60,600,5 mentions (incl. Cyrenians),Matt 27:32; Acts 2:10; 11:20,Simon of Cyrene
@@ -365,7 +365,7 @@ Q6,Active,Name a city or town mentioned in the New Testament,Gerasa,Gadara,Rare,
 Q6,Active,Name a city or town mentioned in the New Testament,Haran,Charran,Rare,60,600,2 mentions,"Acts 7:2, 4",Abraham's stop in Stephen's speech
 Q6,Active,Name a city or town mentioned in the New Testament,Hierapolis,Hierapolis,Rare,60,600,1 mention,Col 4:13,Sister church near Colossae & Laodicea
 Q6,Active,Name a city or town mentioned in the New Testament,Iconium,Ikonion,Rare,60,600,6 mentions,Acts 13:51; 14:1; 2 Tim 3:11,First missionary journey stop
-Q6,Active,Name a city or town mentioned in the New Testament,Lydda,Lod,Rare,60,600,3 mentions,"Acts 9:32, 35, 38",Peter heals Aeneas
+Q6,Active,Name a city or town mentioned in the New Testament,Lydda,,Rare,60,600,3 mentions,"Acts 9:32, 35, 38",Peter heals Aeneas
 Q6,Active,Name a city or town mentioned in the New Testament,Magdala,Magadan,Rare,60,600,1 mention + Magdalene,Matt 15:39; Lk 8:2,Home of Mary Magdalene
 Q6,Active,Name a city or town mentioned in the New Testament,Miletus,Miletos,Rare,60,600,3 mentions,"Acts 20:15, 17; 2 Tim 4:20",Paul's farewell to Ephesian elders
 Q6,Active,Name a city or town mentioned in the New Testament,Nain,Naim,Rare,60,600,1 mention,Lk 7:11,Jesus raises the widow's son
@@ -380,7 +380,7 @@ Q6,Active,Name a city or town mentioned in the New Testament,Amphipolis,Amphipol
 Q6,Active,Name a city or town mentioned in the New Testament,Antipatris,Antipatris,Deep Cut,85,850,1 mention,Acts 23:31,Night escort stop for Paul on way to Caesarea
 Q6,Active,Name a city or town mentioned in the New Testament,Apollonia,Apollonia,Deep Cut,85,850,1 mention,Acts 17:1,Paired with Amphipolis in Acts 17:1
 Q6,Active,Name a city or town mentioned in the New Testament,Assos,Assos,Deep Cut,85,850,2 mentions,Acts 20:13-14,Paul chose to walk here overland from Troas
-Q6,Active,Name a city or town mentioned in the New Testament,Attalia,Antalya,Deep Cut,85,850,1 mention,Acts 14:25,Port from which Paul sailed back to Antioch
+Q6,Active,Name a city or town mentioned in the New Testament,Attalia,,Deep Cut,85,850,1 mention,Acts 14:25,Port from which Paul sailed back to Antioch
 Q6,Active,Name a city or town mentioned in the New Testament,Azotus,Ashdod,Deep Cut,85,850,1 mention,Acts 8:40,Where Philip appeared after the Spirit carried him away
 Q6,Active,Name a city or town mentioned in the New Testament,Cnidus,Knidos,Deep Cut,85,850,1 mention,Acts 27:7,Struggled against wind off Cnidus
 Q6,Active,Name a city or town mentioned in the New Testament,Dalmanutha,Dalmanoutha,Deep Cut,85,850,1 mention,Mk 8:10,Mysterious Galilean landing spot in Mark 8
@@ -388,13 +388,13 @@ Q6,Active,Name a city or town mentioned in the New Testament,Ephraim,Town of Eph
 Q6,Active,Name a city or town mentioned in the New Testament,Lasea,Lasaea,Deep Cut,85,850,1 mention,Acts 27:8,City near Fair Havens on Crete
 Q6,Active,Name a city or town mentioned in the New Testament,Myra,Myra in Lycia,Deep Cut,85,850,1 mention,Acts 27:5,Centurion boarded an Alexandrian grain ship here
 Q6,Active,Name a city or town mentioned in the New Testament,Mytilene,Mitylene,Deep Cut,85,850,1 mention,Acts 20:14,Port on Lesbos in Acts 20
-Q6,Active,Name a city or town mentioned in the New Testament,Neapolis,Kavala,Deep Cut,85,850,1 mention,Acts 16:11,Paul's landing port in Europe
+Q6,Active,Name a city or town mentioned in the New Testament,Neapolis,,Deep Cut,85,850,1 mention,Acts 16:11,Paul's landing port in Europe
 Q6,Active,Name a city or town mentioned in the New Testament,Nicopolis,Nikopolis,Deep Cut,85,850,1 mention,Titus 3:12,Where Paul planned to spend the winter
 Q6,Active,Name a city or town mentioned in the New Testament,Patara,Patara,Deep Cut,85,850,1 mention,Acts 21:1,Paul changed ships here heading to Phoenicia
 Q6,Active,Name a city or town mentioned in the New Testament,Phoenix,Phenice (Crete),Deep Cut,85,850,1 mention,Acts 27:12,Harbor in Crete the sailors tried to reach
 Q6,Active,Name a city or town mentioned in the New Testament,Ptolemais,Acco,Deep Cut,85,850,1 mention,Acts 21:7,One-day stay south of Tyre
-Q6,Active,Name a city or town mentioned in the New Testament,Puteoli,Pozzuoli,Deep Cut,85,850,1 mention,Acts 28:13,Italian port where Paul met believers for 7 days
-Q6,Active,Name a city or town mentioned in the New Testament,Rhegium,Reggio,Deep Cut,85,850,1 mention,Acts 28:13,Southern Italian tip before Puteoli
+Q6,Active,Name a city or town mentioned in the New Testament,Puteoli,,Deep Cut,85,850,1 mention,Acts 28:13,Italian port where Paul met believers for 7 days
+Q6,Active,Name a city or town mentioned in the New Testament,Rhegium,,Deep Cut,85,850,1 mention,Acts 28:13,Southern Italian tip before Puteoli
 Q6,Active,Name a city or town mentioned in the New Testament,Seleucia,Seleukeia,Deep Cut,85,850,1 mention,Acts 13:4,Launch port of the 1st missionary journey
 Q6,Active,Name a city or town mentioned in the New Testament,Syracuse,Syrakousai,Deep Cut,85,850,1 mention,Acts 28:12,Sicilian port where Paul stayed 3 days
 Q6,Active,Name a city or town mentioned in the New Testament,Three Taverns,Tres Tabernae,One in a Krillion,100,1000,1 mention,Acts 28:15,ONE IN A KRILLION: A real named Roman roadside station 33 miles south of Rome where Christians walked out to welcome Paul in chains.
@@ -402,7 +402,7 @@ Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Assyria
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Babylonians,Babylon,Plankton,10,100,290+ mentions,2 Kgs 24:1; Dan 1:1,Exile empire
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Canaanites,Canaan,Plankton,10,100,160+ mentions,Gen 12:6; Josh 3:10,Primary Promised Land inhabitants
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Egyptians,Egypt,Plankton,10,100,700+ mentions,Gen 12:10; Ex 14:30,Dominant Exodus nation
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Gentiles,"Nations, Goyim",Plankton,10,100,150+ mentions,Acts 10:45; Rom 11:13,Major umbrella biblical group
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Gentiles,Goyim,Plankton,10,100,150+ mentions,Acts 10:45; Rom 11:13,Major umbrella biblical group
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Greeks,"Greece, Hellenists",Plankton,10,100,35+ mentions,Acts 14:1; Rom 1:16,Major NT cultural group
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Hebrews,Hebrew,Plankton,10,100,35+ mentions + Hebrews,Gen 14:13; Ex 1:15; Phil 3:5,Foundational biblical ethnonym
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Israelites,"Israel, Children of Israel",Plankton,10,100,"2,500+ mentions",Ex 1:1; Rom 9:4,Central people of Scripture
@@ -418,27 +418,27 @@ Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Amorite
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Arabians,"Arabs, Arabia",Schooler,30,300,15+ mentions,2 Chr 21:16; Neh 2:19; Acts 2:11,Geshem the Arab & Pentecost
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Arameans,"Syrians, Aram",Schooler,30,300,150+ mentions,2 Kgs 5:1; Deut 26:5,Damascus kingdom & Jacob's heritage
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Chaldeans,Chaldea,Schooler,30,300,80+ mentions,Gen 11:28; Hab 1:6; Dan 2:2,Ur of the Chaldeans & Neo-Babylon
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Corinthians,Corinth,Schooler,30,300,10+ mentions + 1-2 Cor,Acts 18:8; 2 Cor 6:11,Recipients of 1 & 2 Corinthians
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Corinthians,,Schooler,30,300,10+ mentions + 1-2 Cor,Acts 18:8; 2 Cor 6:11,Recipients of 1 & 2 Corinthians
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Cushites,"Ethiopians, Cush",Schooler,30,300,55+ mentions,Num 12:1; Acts 8:27,Moses's wife & Ethiopian eunuch
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Edomites,Edom,Schooler,30,300,115+ mentions,Gen 36:1; Obad 1,Descendants of Esau
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Ephesians,Ephesus,Schooler,30,300,20+ mentions + Ephesians,Acts 19:28; Eph 1:1,Recipients of Ephesians
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Ephesians,,Schooler,30,300,20+ mentions + Ephesians,Acts 19:28; Eph 1:1,Recipients of Ephesians
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Galatians,Galatia,Schooler,30,300,8 mentions + Galatians,Gal 3:1; Acts 16:6,Recipients of Paul's letter
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Gibeonites,Gibeon,Schooler,30,300,40+ mentions,Josh 9:3; 2 Sam 21:1,Deceived Joshua with moldy bread
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Hittites,Heth,Schooler,30,300,48 mentions,Gen 23:10; 2 Sam 11:3,Uriah the Hittite & Canaanite neighbors
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Ishmaelites,Ishmael,Schooler,30,300,7 mentions,Gen 37:25; Judg 8:24,Traders who bought Joseph
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Gibeonites,,Schooler,30,300,40+ mentions,Josh 9:3; 2 Sam 21:1,Deceived Joshua with moldy bread
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Hittites,Sons of Heth,Schooler,30,300,48 mentions,Gen 23:10; 2 Sam 11:3,Uriah the Hittite & Canaanite neighbors
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Ishmaelites,,Schooler,30,300,7 mentions,Gen 37:25; Judg 8:24,Traders who bought Joseph
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Jebusites,Jebus,Schooler,30,300,40+ mentions,Josh 15:63; 2 Sam 5:6,Original inhabitants of Jerusalem
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Libyans,Libya,Schooler,30,300,5 mentions,2 Chr 12:3; Dan 11:43; Acts 2:10,Shishak's army & Pentecost crowd
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Medes,Media,Schooler,30,300,25+ mentions,Dan 5:28; Esth 1:19; Acts 2:9,Medo-Persian empire
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Midianites,Midian,Schooler,30,300,60+ mentions,Ex 2:15; Judg 6:1,Moses's refuge & Gideon's foes
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Moabites,Moab,Schooler,30,300,180+ mentions,Ruth 1:4; Num 22:3,Ruth's people & major OT neighbor
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Phoenicians,Phoenicia,Schooler,30,300,3 mentions (plus Tyre/Sidon),Mk 7:26; Acts 11:19; 21:2,Syrophoenician woman & coastal traders
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Sidonians,Sidon,Schooler,30,300,20+ mentions,Judg 3:3; 1 Kgs 5:6,Jezebel's people & cedar cutters
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Tyrians,Tyre,Schooler,30,300,60+ mentions,1 Kgs 7:14; Neh 13:16,Hiram's craftsmen & merchants
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Sidonians,,Schooler,30,300,20+ mentions,Judg 3:3; 1 Kgs 5:6,Jezebel's people & cedar cutters
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Tyrians,,Schooler,30,300,60+ mentions,1 Kgs 7:14; Neh 13:16,Hiram's craftsmen & merchants
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Anakim,"Anakites, Sons of Anak",Rare,60,600,15 mentions,Num 13:33; Deut 2:10; Josh 11:21,Giants feared by the 10 spies
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Cappadocians,Cappadocia,Rare,60,600,2 mentions,Acts 2:9; 1 Pet 1:1,Pentecost & 1 Peter audience
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Cilicians,Cilicia,Rare,60,600,8 mentions,Acts 6:9; 21:39; Gal 1:21,Paul's home province
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Cretans,Crete,Rare,60,600,6 mentions,Acts 2:11; Titus 1:12,Memorable quote in Titus 1:12
-Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Cyrenians,Cyrene,Rare,60,600,5 mentions,Acts 6:9; 11:20,Synagogue of the Freedmen & Antioch pioneers
+Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Cyrenians,,Rare,60,600,5 mentions,Acts 6:9; 11:20,Synagogue of the Freedmen & Antioch pioneers
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Elamites,Elam,Rare,60,600,30 mentions,Gen 14:1; Ezra 4:9; Acts 2:9,Chedorlaomer's kingdom & Pentecost
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Geshurites,Geshur,Rare,60,600,12 mentions,Josh 12:5; 1 Sam 27:8; 2 Sam 3:3,Absalom's maternal grandfather's kingdom
 Q7,Active,"Name a people group, tribe, or nation mentioned in the Bible",Girgashites,Girgashite,Rare,60,600,7 mentions,Gen 15:21; Deut 7:1,Least-mentioned of the 7 Canaanite nations

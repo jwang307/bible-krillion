@@ -11,6 +11,7 @@ interface SettingsModalProps {
   onRenameTeam: (teamId: string, name: string) => void;
   onCycleTeamColor: (teamId: string) => void;
   onAdjustBonus: (teamId: string, delta: number) => void;
+  onOpenTierShuffler: () => void;
   onResetGame: () => void;
   onClose: () => void;
 }
@@ -27,6 +28,7 @@ export function SettingsModal({
   onRenameTeam,
   onCycleTeamColor,
   onAdjustBonus,
+  onOpenTierShuffler,
   onResetGame,
   onClose,
 }: SettingsModalProps) {
@@ -270,6 +272,43 @@ export function SettingsModal({
               + ADD
             </button>
           </form>
+        </div>
+
+        {/* Rarity Tier Shuffler Shortcut */}
+        <div
+          style={{
+            borderTop: "1px solid var(--color-line-strong)",
+            paddingTop: "14px",
+            marginBottom: canResetGame ? "14px" : "0",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
+          }}
+        >
+          <div>
+            <div style={{ fontSize: "19px", color: "var(--color-foam)" }}>
+              Rarity Tier Shuffler
+            </div>
+            <div style={{ fontSize: "15px", color: "var(--color-drift)" }}>
+              Review all answers, shuffle tiers live, or export CSV
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn-quiet"
+            onClick={() => {
+              onClose();
+              onOpenTierShuffler();
+            }}
+            style={{
+              borderColor: "var(--color-lumen-cyan)",
+              color: "var(--color-lumen-cyan)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            SHUFFLE TIERS ⇅
+          </button>
         </div>
 
         {/* Reset / Return to Surface */}
