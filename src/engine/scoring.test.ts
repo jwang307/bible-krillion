@@ -144,7 +144,7 @@ describe("scoring engine", () => {
       allowCorrections: true,
     });
     expect(saul.matchedAnswer).toBe("King Saul");
-    expect(saul.tier).toBe("rare");
+    expect(saul.tier).toBe("schooler");
   });
 
   it("prompts with Did you mean for Q7 city names instead of auto-accepting", () => {
