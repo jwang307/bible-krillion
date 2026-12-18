@@ -277,6 +277,12 @@ const Q7_CITY_NEAR_MISSES: Readonly<Record<string, string>> = {
   tyre: "Tyrians",
   cyrene: "Cyrenians",
   gibeon: "Gibeonites",
+  philippi: "Philippians",
+  thessalonica: "Thessalonians",
+  colossae: "Colossians",
+  athens: "Athenians",
+  berea: "Bereans",
+  nineveh: "Ninevites",
 };
 
 export interface RejectionFeedback {

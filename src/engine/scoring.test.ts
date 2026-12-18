@@ -115,7 +115,7 @@ describe("scoring engine", () => {
 
   it("blocks false-positive autocorrects like cheating -> Hatred or mouth -> Moth", () => {
     const q2 = BIBLE_PROMPTS[1]!;
-    for (const wrong of ["cheating", "swearing", "cursing", "gambling", "happiness", "just", "dust"]) {
+    for (const wrong of ["cheating", "swearing", "surfing", "gambling", "happiness", "just", "dust"]) {
       const res = evaluateSubmission({
         prompt: q2,
         rawInput: wrong,
@@ -126,7 +126,7 @@ describe("scoring engine", () => {
     }
 
     const q3 = BIBLE_PROMPTS[2]!;
-    for (const wrong of ["mouth", "math", "myth", "both", "lamp", "wine", "peter", "water"]) {
+    for (const wrong of ["mouth", "math", "myth", "both", "limb", "wine", "peter", "water"]) {
       const res = evaluateSubmission({
         prompt: q3,
         rawInput: wrong,
